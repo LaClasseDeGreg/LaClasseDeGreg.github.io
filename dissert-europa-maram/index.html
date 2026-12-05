@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opération Dissert', Maram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  enjoué, valorisant, une élève de Première guidée par Glaukê vers sa dissertation de mardi
+   IDEA   la feuille de brouillon qui devient copie, sous le cercle des douze étoiles
+   PICTURE une feuille de brouillon annotée I, II, III entourée des étoiles qui s'allument étape après étape
+   COLOUR bleu Europe #0b2a8a dominant, jaune étoile #ffcc00 accent, blanc papier
+   TYPE / LAYOUT Archivo 800 + Source Sans 3, une colonne calme, onglets d'étapes, cartes d'ateliers */
+:root{color-scheme:light;--bg:#f4f6fc;--card:#fff;--ink:#0d1640;--mute:#4a5478;--blue:#0b2a8a;--star:#ffcc00;--ok:#1d8a4e;--ko:#c0392b;--line:#d9def0;--soft:#eef2ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#08113a;--card:#0f1c55;--ink:#eef1ff;--mute:#b7bfe6;--line:#26357a;--soft:#16246a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#08113a;--card:#0f1c55;--ink:#eef1ff;--mute:#b7bfe6;--line:#26357a;--soft:#16246a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,5vw,48px);font-weight:800}h2{font-size:clamp(22px,3vw,30px);font-weight:800}h3{font-size:19px;font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="owl" viewBox="0 0 60 60"><path d="M14 12l7 8M46 12l-7 8" stroke="#8a6a3d" stroke-width="5" stroke-linecap="round"/><ellipse cx="30" cy="36" rx="20" ry="22" fill="#8a6a3d"/><ellipse cx="30" cy="43" rx="12" ry="13" fill="#e8d3a8"/><circle cx="22" cy="26" r="8" fill="#fff"/><circle cx="38" cy="26" r="8" fill="#fff"/><circle cx="22" cy="26" r="4" fill="#0d1640"/><circle cx="38" cy="26" r="4" fill="#0d1640"/><path d="M27 32l3 5 3-5z" fill="#ffcc00"/></symbol><symbol id="st" viewBox="-10 -10 20 20"><path d="M0-9l2.6 5.6 6 .7-4.5 4.1 1.2 6L0 4.4-5.3 7.4l1.2-6-4.5-4.1 6-.7z"/></symbol></svg>
+
+<style>
+#lock{position:fixed;inset:0;background:var(--blue);color:#fff;display:grid;place-items:center;z-index:20;padding:20px}
+#lock .box{max-width:440px;text-align:center}
+.hero{background:var(--blue);color:#fff;padding:clamp(22px,4vw,52px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero p{color:#dfe5ff;max-width:62ch}
+.fig{position:relative;min-height:300px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.stamps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stamps span{border:2px dashed #8fa2ef;border-radius:30px;padding:3px 12px;font-size:14px;color:#cfd8ff}
+.stamps span.on{border:2px solid var(--star);background:var(--star);color:#0d1640;font-weight:700}
+@media(max-width:600px){.hero{grid-template-columns:1fr;gap:6px;padding:18px 16px}.fig{min-height:170px;order:-1}.hero p{font-size:15px}}
+</style>
+<div id="lock"><div class="box">
+<h1>Opération Dissert'</h1>
+<p>Bonjour Maram, entre ton mot de passe. Glaukê t'attend pour préparer ta dissertation de mardi sur l'Union européenne.</p>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><input id="pw" type="password" aria-label="Mot de passe" autocomplete="off"><button id="go" style="background:#ffcc00;color:#0d1640;border-color:#ffcc00">Entrer</button></div>
+<p id="pwmsg" class="hide" style="color:#ffd6d0">Ce n'est pas le bon mot de passe, réessaie.</p>
+</div></div>
+
+<header class="hero">
+<div>
+<h1>Opération Dissert', l'Union européenne et la démocratie</h1>
+<p>Mardi, ton professeur te donnera un sujet et ses axes. Glaukê, la chouette d'Athéna, te fait répéter le jour J dans l'ordre, un brouillon malin, un plan détaillé que tu soumets à Greg, puis l'introduction et la conclusion. Chaque étape validée rallume des étoiles du drapeau.</p>
+<p><b id="starsTxt">0 étoile allumée sur 12</b></p>
+<div class="stamps" id="stamps"></div>
+</div>
+<div class="fig" aria-label="Une feuille de brouillon annotée I, II, III sous le cercle des douze étoiles"><svg id="flag" viewBox="0 0 400 320"></svg></div>
+</header>
+
+<style>
+.wrap{max-width:920px;margin:0 auto;padding:24px max(4vw,16px) 64px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,30px);margin:0 0 22px}
+.guide{display:flex;gap:14px;align-items:flex-start;background:#fff8d6;color:#0d1640;border-radius:12px;padding:14px 16px;margin:0 0 18px}
+.guide b{font-family:Archivo}.owl{flex:none;width:54px;height:54px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border-radius:10px;border:2px solid var(--blue);background:var(--blue);color:#fff;padding:8px 16px;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.tabs button.on{background:var(--star);border-color:var(--star);color:#0d1640}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+textarea{width:100%;border-radius:10px;border:2px solid var(--line);background:var(--card);padding:10px;font-size:16px;resize:vertical}
+input[type=text],input[type=password],input[type=number]{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);padding:6px 12px;font-size:16px}
+select{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);padding:6px 10px;font-size:16px}
+.lab{display:block;font-weight:700;margin:14px 0 4px}.lab small{font-weight:400}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hide{display:none!important}
+small,.mute{color:var(--mute)}.guide .mute,.model .mute{color:#4a5478}
+.model{background:#eef2ff;color:#0d1640;border-radius:10px;padding:12px 14px;margin-top:8px}
+.suj{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;cursor:pointer}
+.suj.on{border-color:var(--star);background:var(--soft)}.suj input{margin-top:6px;width:20px;height:20px;flex:none}
+.suj small{display:block}
+.axe{border-left:5px solid var(--star);padding:4px 12px;margin:8px 0;font-weight:600}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+td.n{white-space:nowrap;font-weight:700;color:var(--blue);width:80px}
+:root[data-theme=dark] td.n{color:var(--star)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) td.n{color:var(--star)}}
+.idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.idea .tag{font-size:13px;border:1px solid var(--line);border-radius:20px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.idea button{min-height:40px;padding:4px 10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.col{background:var(--soft);border-radius:12px;padding:12px}.col h3{font-size:16px}
+.col li{margin:0 0 6px;font-size:15px}
+.gauge{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.gauge span{font-size:14px;border-radius:20px;padding:2px 10px;border:1px solid var(--line)}
+.gauge .y{background:var(--ok);color:#fff;border-color:var(--ok)}
+.joker{display:grid;gap:6px;margin-top:10px}
+.joker button{background:transparent;color:var(--ink);border-color:var(--line);text-align:left;font-weight:600}
+.joker button[disabled]{opacity:.4}
+.sp{border:1px dashed var(--line);border-radius:12px;padding:6px 14px 14px;margin:12px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chips span{font-size:14px;background:var(--soft);border-radius:20px;padding:2px 10px}
+.prev{background:var(--soft);border-radius:12px;padding:14px 16px;margin-top:12px;white-space:pre-wrap}
+.msg{margin-top:10px;font-weight:600}.msg.ok{color:var(--ok)}.msg.ko{color:var(--ko)}
+.ord{display:flex;gap:10px;align-items:center;padding:10px 12px;border:2px solid var(--line);border-radius:10px;margin:0 0 8px}
+.ord span{flex:1;font-size:15px}.ord button{min-height:40px;padding:4px 10px}.ord.good{border-color:var(--ok)}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opts button{background:transparent;color:var(--ink);border-color:var(--line);text-align:left;font-weight:600}
+.opts button.good{border-color:var(--ok);background:#e3f5ea;color:#0d1640}.opts button.bad{border-color:var(--ko);background:#fbe7e4;color:#0d1640}
+.expl{border-left:4px solid var(--star);padding:6px 12px;margin:8px 0 0;color:var(--mute)}
+.grid td{font-size:15px}.grid input{width:22px;height:22px}
+a.btn{display:inline-flex;align-items:center;min-height:44px;border-radius:10px;border:2px solid var(--ok);background:var(--ok);color:#fff;padding:8px 16px;font-weight:700;text-decoration:none}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:30;animation:fall 1.8s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:20px}
+.game{border:3px solid var(--star)}.game h2::before{content:"Jeu ";color:var(--blue)}
+:root[data-theme=dark] .game h2::before{color:var(--star)}
+.kwb{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.kwb button{background:transparent;color:var(--ink);border-color:var(--line);min-height:40px;padding:4px 10px;font-weight:600}
+.kwb button.sel{background:var(--star);border-color:var(--star);color:#0d1640}.kwb button.good{background:var(--ok);border-color:var(--ok);color:#fff}.kwb button.bad{background:var(--ko);border-color:var(--ko);color:#fff}
+.gl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.gl.good select{border-color:var(--ok)}.gl.bad select{border-color:var(--ko)}
+.corr{border:2px solid var(--ok);border-radius:14px;padding:16px 18px;margin-top:16px;background:var(--card)}
+.corr h3{font-family:Archivo;font-weight:800;margin-top:12px}.corr .ok{color:var(--ok)}
+.corr .mod{background:var(--soft);border-radius:10px;padding:12px 14px;margin:8px 0;font-size:16px}
+.vf{font-size:20px;font-weight:600;min-height:80px;margin:12px 0}
+#rew{position:fixed;inset:0;background:rgba(6,20,80,.72);display:grid;place-items:center;z-index:25;padding:20px}
+#rew .box{background:var(--card);color:var(--ink);border-radius:18px;max-width:420px;padding:26px;text-align:center;border:4px solid var(--star)}
+#rew svg{width:130px;height:130px}
+.dipl{text-align:center;border:6px double var(--blue);background:var(--card)}
+.dipl .big{font-family:Archivo;font-weight:800;font-size:clamp(26px,4vw,38px);color:var(--blue)}
+:root[data-theme=dark] .dipl .big{color:var(--star)}
+@media(max-width:600px){.gl{grid-template-columns:1fr}}
+@media(max-width:600px){.idea{grid-template-columns:1fr}.idea select{width:100%}}
+</style>
+<main class="wrap">
+<nav class="tabs" aria-label="Étapes" id="tabs">
+<button data-t="0" class="on">1. Ta mission</button>
+<button data-t="1">2. Le brouillon</button>
+<button data-t="2">3. Le plan</button>
+<button data-t="3">4. L'introduction</button>
+<button data-t="4">5. La conclusion</button>
+<button data-t="5">6. Envoi à Greg</button>
+</nav>
+<section class="pane" id="p0"></section>
+<section class="pane hide" id="p1"></section>
+<section class="pane hide" id="p2"></section>
+<section class="pane hide" id="p3"></section>
+<section class="pane hide" id="p4"></section>
+<section class="pane hide" id="p5"></section>
+</main>
+<div id="rew" class="hide" role="dialog" aria-modal="true" aria-labelledby="rewT"><div class="box"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#c0392b" stroke-width="6" stroke-dasharray="6 4"/><circle cx="60" cy="60" r="42" fill="#fbe7e4" stroke="#c0392b" stroke-width="3"/><use href="#st" x="36" y="30" width="48" height="48" fill="#c0392b"/><text x="60" y="96" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="12" fill="#c0392b">VALIDÉ</text></svg><h2 id="rewT"></h2><p id="rewP"></p><p><b id="rewD"></b></p><button id="rewB">Voir ma correction</button></div></div>
+<footer>LaClasseDeGreg, HGGSP Première, thème 1, objet de travail conclusif, l'Union européenne et la démocratie. Travail sans IA, ton brouillon t'appartient. Faits vérifiés au 5 décembre 2026.</footer>
+
+<script>
+{
+const UE=["Union européenne","Union politique et économique de 27 États, créée par le traité de Maastricht en 1992, héritière de la CEE fondée par le traité de Rome en 1957."];
+const CIT=["Citoyens européens","Depuis Maastricht (1992), tout ressortissant d'un État membre est aussi citoyen européen, avec des droits propres, comme voter et se présenter aux élections européennes et municipales dans le pays où il réside."];
+const SUJ=[
+{id:"A",t:"Le fonctionnement de l'Union européenne est-il démocratique ?",
+p:"Dans quelle mesure l'Union européenne, qui combine la représentation des citoyens et la délégation de pouvoirs à des institutions non élues, fonctionne-t-elle de façon démocratique ?",
+axes:["Une organisation fondée sur la démocratie représentative","Une démocratie déléguée qui nourrit le reproche de « déficit démocratique »","Des réformes pour rapprocher l'Union des citoyens"],
+mots:[["Fonctionnement","La façon dont les institutions se partagent le pouvoir et prennent les décisions, Parlement européen, Conseil de l'UE, Commission, Conseil européen, Cour de justice."],UE,["Démocratique","Qui respecte les principes de la démocratie, un pouvoir issu du peuple, des élections libres, la séparation des pouvoirs, des droits et libertés garantis."]],
+bornes:"Espace, les 27 États membres. Temps, de 1979 (première élection directe du Parlement) à aujourd'hui, avec Maastricht (1992) et Lisbonne (2009) comme tournants.",
+piege:"Ne pas réciter les institutions. Le sujet demande un jugement, il faut montrer ce qui est démocratique et ce qui est critiqué."},
+{id:"B",t:"L'Union européenne face aux États et aux citoyens, quel enjeu pour la démocratie ?",
+p:"L'Union européenne protège-t-elle la démocratie dans ses États membres, ou la fragilise-t-elle aux yeux d'une partie de ses citoyens ?",
+axes:["L'Union européenne, gardienne de la démocratie et de l'État de droit","Une Union contestée par certains États et par une partie des citoyens"],
+mots:[["États","Les 27 États membres, souverains, qui ont accepté de déléguer une partie de leur souveraineté à l'Union."],CIT,["Enjeu pour la démocratie","Ce qui est en jeu, le respect des valeurs démocratiques inscrites à l'article 2 du traité sur l'UE et la confiance des citoyens dans les institutions."]],
+bornes:"Espace, l'UE et ses États membres, avec des cas précis (Hongrie, Pologne, Royaume-Uni, Grèce). Temps, de 1992 (citoyenneté européenne) à aujourd'hui.",
+piege:"Traiter les deux acteurs, les États et les citoyens. Ne pas consacrer tout le devoir à la Hongrie."},
+{id:"C",t:"Démocratie représentative et démocratie déléguée dans l'Union européenne",
+p:"Comment l'Union européenne associe-t-elle la représentation des citoyens et des États à la délégation de pouvoirs à des institutions supranationales, et quelles limites cet équilibre présente-t-il ?",
+axes:["La représentation des citoyens et des États","La délégation de pouvoirs à des institutions supranationales","Un équilibre critiqué et sans cesse réformé"],
+mots:[["Démocratie représentative","Les citoyens élisent des représentants qui décident en leur nom. Dans l'UE, le Parlement européen représente les citoyens, le Conseil de l'UE et le Conseil européen représentent les États par leurs dirigeants élus."],["Démocratie déléguée","Les États confient des compétences à des institutions qui ne sont pas directement élues, comme la Commission, la BCE ou la Cour de justice, chargées de l'intérêt général européen."],UE],
+bornes:"Espace, les 27 États. Temps, de 1957 (traité de Rome) à aujourd'hui, en insistant sur 1979, 1992 et 2009.",
+piege:"Ne pas opposer les deux formes de façon caricaturale. Le sujet attend que tu montres comment elles se combinent."},
+{id:"D",t:"Les citoyens européens peuvent-ils peser sur les décisions de l'Union européenne ?",
+p:"Les citoyens disposent-ils de moyens réels pour influencer les décisions européennes, ou restent-ils éloignés d'un pouvoir qui leur semble lointain ?",
+axes:["Des moyens de participation de plus en plus nombreux","Une influence qui reste limitée et inégale"],
+mots:[CIT,["Peser","Avoir une influence réelle sur une décision, par le vote, la pétition, l'initiative citoyenne, la mobilisation ou le référendum national."],["Décisions de l'UE","Les lois européennes (règlements et directives), le budget, les grandes orientations politiques fixées par le Conseil européen."]],
+bornes:"Espace, l'UE à 27. Temps, de 1979 (premier vote direct) à aujourd'hui.",
+piege:"Ne pas réduire le sujet aux élections européennes. Pense aussi à l'initiative citoyenne, aux pétitions, au médiateur, aux référendums nationaux et à l'abstention."}];
+const BANK=["1957, traité de Rome, naissance de la CEE à six États","1979, première élection du Parlement européen au suffrage universel direct","1992, traité de Maastricht, création de l'UE et de la citoyenneté européenne","1993, critères de Copenhague, un État candidat doit avoir des institutions démocratiques stables et respecter l'État de droit","2005, Français (54,7 % de non) et Néerlandais rejettent par référendum le traité constitutionnel européen","2007, traité de Lisbonne (en vigueur en 2009), le Parlement devient colégislateur dans la plupart des domaines","2009, la Charte des droits fondamentaux de l'UE devient juridiquement contraignante","2012, l'initiative citoyenne européenne entre en vigueur, un million de signatures venues d'au moins sept États","2013-2014, Right2Water, première initiative citoyenne réussie, sur l'accès à l'eau","2014, Jean-Claude Juncker, tête de liste du parti arrivé en tête aux européennes, devient président de la Commission","2015, en Grèce, 61 % de non au référendum sur le plan des créanciers, puis le gouvernement accepte un nouveau plan d'austérité","2016, référendum britannique, 51,9 % pour la sortie, Brexit effectif le 31 janvier 2020","2017 et 2018, procédure de l'article 7 lancée contre la Pologne puis contre la Hongrie pour atteintes à l'État de droit","2019, Ursula von der Leyen, absente de la campagne européenne, est élue par le Parlement avec 9 voix d'avance seulement","2021, la Cour de justice de l'UE inflige à la Pologne une astreinte d'un million d'euros par jour pour sa réforme de la justice","2021-2022, Conférence sur l'avenir de l'Europe, des panels de citoyens tirés au sort font des propositions","Décembre 2022, Qatargate, une vice-présidente du Parlement européen est arrêtée dans une affaire de corruption","Décembre 2022, l'UE gèle environ 6,3 milliards d'euros de fonds pour la Hongrie au nom de la conditionnalité État de droit","Décembre 2023, la Hongrie bloque seule à l'unanimité l'aide de 50 milliards d'euros à l'Ukraine, adoptée en février 2024","Juin 2024, européennes, environ 51 % de participation, 720 députés, poussée des partis eurosceptiques","Majorité qualifiée au Conseil de l'UE, 55 % des États représentant 65 % de la population","Notion, déficit démocratique, critique d'une UE où des institutions non élues comme la Commission et la BCE pèsent lourd","1985, Jacques Delors qualifie la construction européenne d'« objet politique non identifié »","1998, création de la BCE, indépendante, qui fixe la politique monétaire de la zone euro"];
+const PROMPTS=["Qui vote et qui décide ?","Quelles dates clés et quels traités ?","Quelles crises ou contestations ?","Quels exemples récents ?","Quelles notions du cours (supranational, subsidiarité, État de droit) ?","Quels auteurs ou citations ?"];
+const JOUR=[["5 min","Lire le sujet, entourer les mots clés, repérer le piège"],["25 min","Brouillon, vider son sac puis ranger chaque idée dans un axe"],["10 min","Plan détaillé, deux sous-parties par axe avec exemples datés"],["10 min","Introduction rédigée au brouillon"],["55 min","Développement au propre, une sous-partie égale idée, exemple daté, analyse"],["10 min","Conclusion, bilan puis ouverture"],["5 min","Relecture, orthographe, dates, noms propres"]];
+const INTRO_OK=["Le 6 janvier 2021, des partisans de Donald Trump envahissent le Capitole à Washington pour empêcher la certification de l'élection présidentielle.","La démocratie désigne un régime où le pouvoir appartient au peuple, qui l'exerce directement ou par ses représentants, dans le respect des libertés. Un régime fragile est exposé à des menaces capables de l'affaiblir ou de le renverser.","De l'Athènes de Périclès aux démocraties libérales du XXIe siècle, ce régime a connu des avancées spectaculaires mais aussi des reculs brutaux, comme au Chili en 1973.","Dans quelle mesure la démocratie, née d'un idéal de liberté, est-elle un régime vulnérable qui sait pourtant se défendre ?","Nous verrons d'abord que la démocratie est menacée de l'extérieur comme de l'intérieur, puis qu'elle dispose de ressources pour résister et se renouveler."];
+const BRIQ=["Accroche","Définitions","Contexte et bornes","Problématique","Annonce du plan"];
+const QZ=[
+{q:"Sujet A. Quelle ouverture choisirais-tu ?",o:["Et vous, pensez-vous que l'Union européenne est démocratique ?","Reste à savoir si l'élargissement à de nouveaux États, comme l'Ukraine et la Moldavie, candidates depuis 2022, renforcera ou compliquera ce fonctionnement démocratique.","D'ailleurs, l'Union européenne a aussi une monnaie unique, l'euro, depuis 2002."],c:1,e:"La bonne ouverture prolonge le sujet vers un enjeu proche et daté. On ne pose jamais la question au lecteur, et on évite le hors sujet."},
+{q:"Quelle phrase fait un bon bilan ?",o:["Pour conclure, comme on l'a vu en introduction, l'Union européenne a des institutions.","Ainsi, l'Union repose bien sur la représentation des citoyens et des États, mais la place des institutions non élues entretient un sentiment d'éloignement que les réformes depuis Lisbonne n'ont que partiellement corrigé.","En conclusion, il faut aussi parler du Qatargate de 2022, que je n'ai pas eu le temps de développer."],c:1,e:"Le bilan reprend les idées des axes et répond clairement à la problématique. Jamais de nouvel argument dans la conclusion."},
+{q:"Vrai ou faux, dans la conclusion je peux ajouter un exemple oublié dans le développement.",o:["Vrai","Faux"],c:1,e:"Faux. La conclusion fait le bilan de ce qui a été démontré. Un exemple oublié se glisse dans le développement, ou se perd."}];
+const GRID=["Le plan répond à la problématique, pas seulement au thème","Les axes imposés sont respectés et reformulés en idées","Chaque sous-partie a une idée claire en une phrase","Chaque sous-partie a au moins un exemple précis et daté","L'analyse explique en quoi l'exemple prouve l'idée","Les notions du cours sont utilisées","Les transitions relient les axes","Aucune idée ne se répète d'un axe à l'autre"];
+const STAMPS=[["b","Brouillon",3,"Décortiqueuse de sujets"],["p","Plan",3,"Architecte du plan"],["i","Intro",2,"Maîtresse des briques"],["c","Conclusion",2,"Plume du dernier mot"],["e","Envoi",2,"Messagère d'Europa"]];
+const KW=[["fonctionnement","union","européenne","démocratique"],["union","européenne","états","citoyens","enjeu","démocratie"],["démocratie","représentative","déléguée","union","européenne"],["citoyens","européens","peser","décisions","union","européenne"]];
+const FR=[["Premier vote direct pour le Parlement européen",1979],["Traité de Maastricht et citoyenneté européenne",1992],["Critères de Copenhague",1993],["Non français au traité constitutionnel",2005],["Entrée en vigueur du traité de Lisbonne",2009],["Référendum du Brexit",2016]];
+const FRY=[1957,1979,1986,1992,1993,2005,2009,2012,2016,2022];
+const ERR=["C'est correct","Pas d'exemple daté","Hors sujet","Description sans argument","Répétition"];
+const PROF=[["I.A Le Parlement européen est élu au suffrage universel direct depuis 1979, ce qui lui donne une légitimité directe.",0],["I.B Le Parlement européen siège à Strasbourg et possède de nombreux bâtiments.",3],["II.A La Commission a beaucoup de pouvoir car elle propose les lois.",1],["II.B L'euro facilite les voyages des touristes en Europe.",2],["III.A Comme on l'a vu en I.A, le Parlement est élu depuis 1979.",4],["III.B L'initiative citoyenne européenne, en vigueur depuis 2012, permet à un million de citoyens de demander une loi, mais la Commission n'est pas obligée de la proposer.",0]];
+const VF=[["Le Parlement européen est élu au suffrage universel direct depuis 1979.",1],["La Commission européenne est élue directement par les citoyens.",0],["Le traité de Lisbonne est entré en vigueur en 2009.",1],["Les Français ont approuvé le traité constitutionnel européen en 2005.",0],["L'initiative citoyenne européenne exige un million de signatures.",1],["Le Conseil européen réunit les chefs d'État ou de gouvernement.",1],["La BCE est contrôlée directement par le Parlement européen.",0],["La citoyenneté européenne a été créée par le traité de Maastricht.",1]];
+const NOT=["déficit démocratique","supranational","subsidiarité","état de droit","souveraineté","légitimité","colégislat","majorité qualifiée","unanimité","citoyenneté","suffrage universel","représentati","délégu","participati","euroscepti","séparation des pouvoirs","primauté"];
+const MODEL=[
+{plan:[["L'Union s'appuie sur la représentation des citoyens et des États",[["Les citoyens élisent directement leurs représentants au Parlement européen","Premier vote au suffrage universel direct en 1979, 720 députés élus en juin 2024","Le Parlement tire sa légitimité du vote des citoyens, il vote les lois et le budget comme un parlement national"],["Les États sont représentés par des dirigeants eux-mêmes élus","Conseil européen des chefs d'État ou de gouvernement, Conseil de l'UE des ministres, majorité qualifiée de 55 % des États représentant 65 % de la population","Une double légitimité, celle des peuples et celle des États, qui rapproche l'UE d'une fédération"]]],
+["Une démocratie déléguée qui nourrit le reproche de déficit démocratique",[["Des institutions non élues disposent de pouvoirs importants","La Commission, 27 commissaires, détient l'initiative des lois, la BCE, indépendante depuis sa création en 1998, fixe la politique monétaire de la zone euro","La délégation garantit l'expertise et l'intérêt général européen, mais le citoyen n'exerce sur elles qu'un contrôle indirect"],["Les citoyens se sentent éloignés des décisions","Non français et néerlandais au traité constitutionnel en 2005, participation proche de 50 % aux européennes de 2019 et 2024, élection d'Ursula von der Leyen en 2019 avec 9 voix d'avance sans avoir fait campagne","Ce sentiment d'éloignement fragilise la légitimité de l'Union, c'est le cœur du reproche de déficit démocratique"]]],
+["Des réformes pour rapprocher l'Union des citoyens",[["Le Parlement européen voit ses pouvoirs renforcés","Traité de Lisbonne, signé en 2007 et en vigueur en 2009, qui fait du Parlement le colégislateur dans la plupart des domaines et lui fait élire le président de la Commission","Le poids des élus augmente face aux institutions non élues, le fonctionnement se rééquilibre en faveur de la représentation"],["De nouveaux outils de démocratie participative apparaissent","Initiative citoyenne européenne depuis 2012 (Right2Water en 2013-2014), Conférence sur l'avenir de l'Europe en 2021-2022","Ces outils complètent la représentation, mais leurs effets restent limités car la Commission n'est pas obligée de les suivre"]]]],
+intro:"En juin 2024, près de 360 millions d'Européens étaient appelés aux urnes pour élire 720 députés, mais à peine un sur deux s'est déplacé. Le fonctionnement de l'Union européenne, c'est-à-dire la manière dont ses institutions se partagent le pouvoir, interroge donc sa nature démocratique, la démocratie reposant sur la souveraineté du peuple, des élections libres et la séparation des pouvoirs. Depuis la première élection du Parlement européen au suffrage universel direct en 1979, et surtout depuis les traités de Maastricht (1992) et de Lisbonne (2009), cette union de 27 États cherche à concilier efficacité et légitimité démocratique. Dans quelle mesure l'Union européenne, qui combine la représentation des citoyens et la délégation de pouvoirs à des institutions non élues, fonctionne-t-elle de façon démocratique ? Nous verrons d'abord qu'elle repose sur la démocratie représentative, puis que la place de la démocratie déléguée nourrit le reproche de déficit démocratique, enfin que des réformes cherchent à rapprocher l'Union de ses citoyens.",
+concl:"Ainsi, l'Union européenne repose bien sur la représentation des citoyens, par le Parlement, et des États, par les deux Conseils. Mais le poids d'institutions non élues comme la Commission ou la BCE entretient un sentiment d'éloignement, que les réformes depuis Lisbonne n'ont que partiellement corrigé. L'Union est donc une démocratie originale, ni un État fédéral ni une simple organisation internationale, dont la légitimité reste à consolider. Reste à savoir si l'élargissement à de nouveaux États, comme l'Ukraine et la Moldavie, candidates depuis 2022, renforcera ou compliquera ce fonctionnement."},
+{plan:[["L'Union européenne, gardienne de la démocratie et de l'État de droit",[["L'Union exige des institutions démocratiques pour entrer","Critères de Copenhague en 1993, adhésion de l'Espagne et du Portugal en 1986 après leurs transitions démocratiques","L'adhésion ancre la démocratie dans des pays sortis de la dictature, l'Union agit comme un garde-fou"],["L'Union sanctionne les atteintes à l'État de droit","Article 7 contre la Pologne en 2017 et la Hongrie en 2018, astreinte d'un million d'euros par jour infligée à la Pologne par la Cour de justice en 2021, gel d'environ 6,3 milliards d'euros pour la Hongrie en 2022","L'Union défend la démocratie à l'intérieur même de ses États, mais ses procédures sont lentes et les sanctions les plus lourdes de l'article 7 exigent l'unanimité"]]],
+["Une Union contestée par certains États et par une partie des citoyens",[["Des gouvernements opposent leur souveraineté aux règles communes","Viktor Orbán revendique en 2014 une « démocratie illibérale », la Hongrie bloque seule en décembre 2023 l'aide de 50 milliards d'euros à l'Ukraine, le Royaume-Uni vote le Brexit en 2016","Ces États contestent l'idée que l'Union puisse juger leur démocratie, la souveraineté nationale s'oppose au projet commun"],["Des citoyens doutent du caractère démocratique de l'Union","Non au traité constitutionnel en 2005 puis ratification du traité de Lisbonne par le Parlement français en 2008, référendum grec de 2015 suivi d'un nouveau plan d'austérité, poussée des partis eurosceptiques aux européennes de 2024","Quand le vote des citoyens semble ignoré, la confiance recule, et l'Union apparaît à certains comme une menace pour la démocratie nationale"]]]],
+intro:"En décembre 2022, l'Union européenne gèle environ 6,3 milliards d'euros destinés à la Hongrie, l'un de ses propres États membres, pour atteintes à l'État de droit. Les 27 États membres ont délégué une part de leur souveraineté à l'Union, et leurs ressortissants sont aussi, depuis le traité de Maastricht de 1992, des citoyens européens. L'enjeu démocratique est double, faire respecter les valeurs inscrites à l'article 2 du traité sur l'Union européenne et conserver la confiance de citoyens parfois méfiants, comme l'ont montré le non français de 2005 ou le Brexit de 2016. L'Union européenne protège-t-elle la démocratie dans ses États membres, ou la fragilise-t-elle aux yeux d'une partie de ses citoyens ? Nous verrons d'abord que l'Union se veut gardienne de la démocratie et de l'État de droit, puis qu'elle est contestée par certains États et par une partie des citoyens.",
+concl:"Ainsi, l'Union européenne agit bien en gardienne de la démocratie, en exigeant des candidats des institutions démocratiques et en sanctionnant les dérives de la Pologne ou de la Hongrie. Mais elle est elle-même contestée, par des gouvernements qui revendiquent leur souveraineté et par des citoyens qui doutent de son caractère démocratique. Protectrice de la démocratie, l'Union doit donc aussi prouver sa propre légitimité. Reste à savoir si la poussée des partis eurosceptiques aux élections de 2024 affaiblira durablement cette ambition."},
+{plan:[["La représentation des citoyens et des États",[["Le Parlement européen représente directement les citoyens","Élu au suffrage universel direct depuis 1979, 720 députés en 2024 réunis en groupes politiques européens et non nationaux","Les citoyens disposent d'une représentation directe, organisée par familles politiques comme dans une démocratie nationale"],["Les États sont représentés par leurs dirigeants","Le Conseil européen fixe les grandes orientations, le Conseil de l'UE vote les lois avec le Parlement, à la majorité qualifiée, ou à l'unanimité en politique étrangère et en fiscalité","La représentation des États garantit leur souveraineté, mais l'unanimité permet à un seul pays de bloquer, comme la Hongrie en décembre 2023"]]],
+["La délégation de pouvoirs à des institutions supranationales",[["La Commission incarne l'intérêt général européen","27 commissaires indépendants des États, monopole de l'initiative des lois, gardienne des traités, présidente investie par le Parlement en 2019 puis en 2024","La Commission n'est pas élue, sa légitimité vient de la délégation des États et du contrôle du Parlement, qui peut la renverser par une motion de censure"],["Des institutions expertes et indépendantes","La Cour de justice impose la primauté du droit européen depuis l'arrêt Costa contre ENEL de 1964, la BCE, créée en 1998, fixe seule la politique monétaire","Ces institutions protègent les règles communes des pressions politiques, mais elles échappent au vote des citoyens"]]],
+["Un équilibre critiqué et sans cesse réformé",[["Le reproche de déficit démocratique","Non français et néerlandais en 2005, système des têtes de liste abandonné en 2019, scandale du Qatargate au Parlement en 2022","Les citoyens jugent les décisions lointaines et opaques, ce qui affaiblit la légitimité de l'ensemble"],["Des réformes pour renforcer la représentation et la participation","Traité de Lisbonne en vigueur en 2009, Parlement colégislateur, contrôle de la subsidiarité par les parlements nationaux, initiative citoyenne en 2012","L'Union corrige son équilibre en donnant plus de poids aux élus et aux citoyens, sans renoncer à la délégation"]]]],
+intro:"En 1985, Jacques Delors qualifiait la construction européenne d'« objet politique non identifié ». La démocratie représentative désigne un régime où les citoyens élisent des représentants qui décident en leur nom, tandis que la démocratie déléguée consiste à confier des compétences à des institutions non élues, chargées de l'intérêt général. Depuis le traité de Rome de 1957, l'Union européenne, aujourd'hui forte de 27 États, combine ces deux logiques, renforcées par l'élection directe du Parlement en 1979 puis par les traités de Maastricht (1992) et de Lisbonne (2009). Comment l'Union européenne associe-t-elle la représentation des citoyens et des États à la délégation de pouvoirs à des institutions supranationales, et quelles limites cet équilibre présente-t-il ? Nous étudierons d'abord la représentation des citoyens et des États, puis la délégation de pouvoirs à des institutions supranationales, avant de montrer que cet équilibre, critiqué, est sans cesse réformé.",
+concl:"Ainsi, l'Union européenne repose sur une double représentation, celle des citoyens au Parlement et celle des États dans les deux Conseils, complétée par une délégation de pouvoirs à des institutions supranationales comme la Commission, la BCE ou la Cour de justice. Cet équilibre, efficace mais complexe, nourrit le reproche de déficit démocratique, que les réformes successives tentent de corriger. L'objet politique non identifié de Delors reste donc une démocratie en construction. Reste à savoir si la règle de l'unanimité, qui permet à un seul État de bloquer une décision, sera réformée avant les prochains élargissements."},
+{plan:[["Des moyens de participation de plus en plus nombreux",[["Les citoyens votent et peuvent être élus","Premier vote direct en 1979, citoyenneté européenne en 1992 qui permet de voter aux européennes et aux municipales dans son pays de résidence, vote dès 16 ans en Belgique, en Allemagne, en Autriche et à Malte en 2024","Le vote donne aux citoyens un pouvoir direct sur la composition du Parlement, colégislateur depuis Lisbonne"],["Les citoyens participent aussi hors des élections","Initiative citoyenne européenne depuis 2012 (Right2Water en 2013-2014), droit de pétition au Parlement, médiateur européen, panels de citoyens tirés au sort en 2021-2022","La démocratie participative offre des moyens d'agir entre deux élections et de mettre un sujet à l'agenda"]]],
+["Une influence qui reste limitée et inégale",[["Une participation faible et inégale","Environ 51 % de participation en 2024, à peine plus d'un électeur sur cinq en Croatie","Une grande partie des citoyens ne se saisit pas de son pouvoir, ce qui affaiblit la représentativité du Parlement"],["Des décisions qui échappent en partie aux citoyens","La Commission n'est pas obligée de légiférer après une initiative citoyenne, poids des lobbies à Bruxelles, non au traité constitutionnel en 2005 suivi de la ratification du traité de Lisbonne par voie parlementaire en 2008","Les citoyens peuvent s'exprimer sans être sûrs d'être suivis, d'où un sentiment d'impuissance qui nourrit l'euroscepticisme"]]]],
+intro:"Depuis 2012, un million de citoyens venus d'au moins sept États peuvent demander à la Commission européenne de proposer une loi. Les citoyens européens, ressortissants des États membres dotés depuis 1992 d'une citoyenneté commune, peuvent-ils pour autant peser, c'est-à-dire exercer une influence réelle, sur les décisions de l'Union, ses lois, son budget et ses grandes orientations ? Depuis la première élection directe du Parlement européen en 1979, les moyens de participation se sont multipliés, mais la participation électorale reste proche de 50 %. Les citoyens disposent-ils de moyens réels pour influencer les décisions européennes, ou restent-ils éloignés d'un pouvoir qui leur semble lointain ? Nous verrons d'abord que les moyens de participation sont de plus en plus nombreux, puis que cette influence reste limitée et inégale.",
+concl:"Ainsi, les citoyens européens disposent de moyens de plus en plus variés pour peser sur les décisions, du vote aux élections européennes à l'initiative citoyenne. Mais leur influence reste limitée, par l'abstention, par les inégalités de participation et par le poids d'institutions sur lesquelles ils n'ont qu'un contrôle indirect. Le citoyen européen existe donc, mais il reste un acteur encore discret de la démocratie européenne. Reste à savoir si les panels citoyens, expérimentés lors de la Conférence sur l'avenir de l'Europe en 2021-2022, deviendront des outils réguliers de décision."}];
+const ROM=["I","II","III"],KEY="dissertEuropaMaram",YEAR=/(1[89]\d\d|20\d\d)/;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const words=s=>String(s||"").trim().split(/\s+/).filter(Boolean).length;
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||typeof S!=="object")S={suj:null,d:{},g:{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const D=()=>{if(S.suj==null)return null;S.d[S.suj]=S.d[S.suj]||{mots:{},idees:[],plan:{},intro:{},concl:{},st:{},grid:{}};return S.d[S.suj]};
+const getP=(o,p)=>p.split(".").reduce((a,k)=>a==null?undefined:a[k],o);
+const setP=(o,p,v)=>{const ks=p.split(".");let a=o;ks.slice(0,-1).forEach(k=>{if(a[k]==null||typeof a[k]!=="object")a[k]={};a=a[k]});a[ks[ks.length-1]]=v};
+const owl=t=>`<div class="guide"><svg class="owl" viewBox="0 0 60 60"><use href="#owl"/></svg><div><b>Glaukê</b> ${t}</div></div>`;
+const fld=(p,l,ph,r)=>`<label class="lab">${l}<textarea data-k="${p}" rows="${r||2}" placeholder="${esc(ph||"")}">${esc(getP(D(),p)||"")}</textarea></label>`;
+const noSuj=`<div class="card">${owl("Choisis d'abord ton sujet dans l'étape Ta mission, puis reviens ici.")}<button data-goto="0">Choisir mon sujet</button></div>`;
+const val=p=>String(getP(D(),p)||"").trim();
+
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;for(let i=0;i<40;i++){const c=document.createElement("span");c.className="conf";c.style.left=Math.random()*100+"vw";c.style.background=i%2?"#ffcc00":"#0b2a8a";c.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}}
+S.g.games=S.g.games||{};S.g.dr=S.g.dr||0;
+function addDr(n,key){if(key){if(S.g.games[key])return 0;S.g.games[key]=1}S.g.dr+=n;save();hero();return n}
+let rewNext=null;
+function reward(t,p,n,next,btn){$("rewT").textContent=t;$("rewP").textContent=p;$("rewD").textContent=n?"+ "+n+" drachmes, total "+S.g.dr:"Total "+S.g.dr+" drachmes";$("rewB").textContent=btn||"Voir ma correction";rewNext=next||null;$("rew").classList.remove("hide");$("rewB").focus();confetti()}
+function stamp(k,after){const d=D(),s=STAMPS.find(x=>x[0]===k);if(!d.st[k]){d.st[k]=1;save();const n=addDr(20);hero();reward("Tampon "+s[1],"Nouveau titre, "+s[3]+". "+s[2]+" étoiles se rallument sur le drapeau.",n,after)}else{hero();if(after)after()}}
+function game(key,ok,n,txt){if(ok){const g=addDr(n,key+"_"+S.suj);if(g)reward("Jeu réussi",txt,g,null,"Continuer")}}
+function notions(t){t=t.toLowerCase();return NOT.filter(n=>t.includes(n))}
+function plist(a){return a.map((x,i)=>`<div class="mod"><b>${ROM[i]}. ${esc(x[0])}</b>${x[1].map((s,j)=>`<br><b>${String.fromCharCode(65+j)}.</b> ${esc(s[0])}<br><i>Exemple</i>, ${esc(s[1])}<br><i>Analyse</i>, ${esc(s[2])}`).join("<br>")}</div>`).join("")}
+function corr(good,prog,title,model){return`<div class="corr"><h3 class="ok">Ce que tu réussis</h3><p>${good}</p><h3>Ta piste de progrès</h3><p>${prog}</p><h3>Le corrigé de Glaukê</h3><p class="mute">Ce n'est pas la seule bonne réponse. Compare, garde tes meilleures idées, emprunte ce qui te manque.</p>${title}${model}</div>`}
+function cB(){const d=D();if(!d.st.b)return"";const s=SUJ[S.suj],m=MODEL[S.suj],own=d.idees.filter(x=>!x.j),nj=d.idees.length-own.length,dat=own.filter(x=>YEAR.test(x.t)).length,rec=d.idees.some(x=>(x.t.match(/(20\d\d)/g)||[]).some(y=>+y>=2015));
+let w=0;s.axes.forEach((a,k)=>{if(axStat(k).n<axStat(w).n)w=k});
+const prog=!rec?"Ajoute au moins un exemple récent, postérieur à 2015. L'actualité montre au correcteur que tu relies le cours au monde d'aujourd'hui.":nj>own.length/2?"Tu t'appuies beaucoup sur les jokers. La prochaine fois, cherche deux ou trois exemples de plus par toi-même avant d'ouvrir le coffre.":s.axes.every((x,k)=>axStat(k).n===axStat(w).n)?"Tes axes sont bien équilibrés. Prochaine étape, ajoute un chiffre précis dans chacun, un pourcentage ou un nombre de voix marque toujours le correcteur.":`Ton axe ${ROM[w]} est le moins fourni. Ajoute-lui un exemple solide pour équilibrer ta copie.`;
+return corr(`Tu as trouvé ${own.length} idée${own.length>1?"s":""} par toi-même, dont ${dat} datée${dat>1?"s":""}${nj?`, et tu as utilisé ${nj} joker${nj>1?"s":""}`:""}. Ton brouillon est rangé axe par axe, c'est exactement le réflexe du jour J.`,prog,"",m.plan.map((x,i)=>`<div class="mod"><b>${ROM[i]}. ${esc(s.axes[i])}</b><br>${x[1].map(y=>"• "+esc(y[1])).join("<br>")}</div>`).join(""))}
+function cP(){const d=D();if(!d.st.p)return"";const s=SUJ[S.suj];let all="",an=[];s.axes.forEach((a,i)=>[0,1,2].forEach(j=>{all+=" "+val(`plan.${i}.sp.${j}.idee`)+" "+val(`plan.${i}.sp.${j}.ex`)+" "+val(`plan.${i}.sp.${j}.an`);const x=val(`plan.${i}.sp.${j}.an`);if(x)an.push(words(x))}));
+const nd=(all.match(/(1[89]\d\d|20\d\d)/g)||[]).length,nn=notions(all);
+const prog=nn.length<3?"Glisse davantage de notions du cours, par exemple déficit démocratique, supranational, subsidiarité ou État de droit. Ce sont elles qui font la différence entre un récit et une démonstration.":Math.min(...an)<15?"Développe tes analyses les plus courtes. Une bonne analyse répond à la question en quoi cet exemple prouve-t-il mon idée, et revient à la problématique.":"Soigne tes transitions, chacune doit faire le bilan de l'axe et poser la question à laquelle répond l'axe suivant.";
+return corr(`Ton plan contient ${nd} date${nd>1?"s":""} précise${nd>1?"s":""} et ${nn.length} notion${nn.length>1?"s":""} du cours${nn.length?" ("+nn.map(esc).join(", ")+")":""}. Tu respectes les axes imposés, c'est la première chose que ton professeur vérifiera.`,prog,"",plist(MODEL[S.suj].plan))}
+function cI(){const d=D();if(!d.st.i)return"";const s=SUJ[S.suj],t=["acc","def","ctx","pb","ann"].map(k=>val("intro."+k)).join(" "),w=words(t),pb=val("intro.pb");
+const prog=pb===s.p?"Ta problématique reprend mot pour mot celle qui est donnée. Mardi, essaie de la reformuler avec tes mots, le correcteur apprécie toujours une question personnelle.":w<130?"Ton introduction est un peu courte. Étoffe surtout les définitions et le contexte, c'est là que tu montres que tu as compris le sujet.":!/(abord|premier|première)/i.test(val("intro.ann"))?"Rends ton annonce de plan plus visible, avec d'abord, puis, enfin.":"Lis-la à voix haute. Si une phrase te fait reprendre ton souffle, coupe-la en deux.";
+return corr(`Tes cinq briques sont en place, ${w} mots, une accroche datée et une vraie question. C'est la porte d'entrée de ta copie et elle est ouverte.`,prog,"",`<div class="mod">${esc(MODEL[S.suj].intro)}</div>`)}
+function cC(){const d=D();if(!d.st.c)return"";const o=val("concl.ouv"),r=val("concl.rep");
+const prog=!YEAR.test(o)?"Date ton ouverture. Une ouverture vers un fait précis et actuel vaut bien plus qu'une idée vague.":!/^(ainsi|donc|en définitive|finalement)/i.test(r)?"Commence ta réponse à la problématique par Ainsi ou Donc, pour que le correcteur la repère du premier coup d'œil.":"Rien à reprendre sur la structure. Vérifie seulement que ta conclusion ne dépasse pas une dizaine de lignes.";
+return corr("Ton bilan reprend chacun de tes axes et tu réponds à la problématique. Tu termines par une ouverture, ta copie a un vrai point final.",prog,"",`<div class="mod">${esc(MODEL[S.suj].concl)}</div>`)}
+function hero(){const d=D();let n=0;STAMPS.forEach(s=>{if(d&&d.st[s[0]])n+=s[2]});
+$("stamps").innerHTML=STAMPS.map(s=>`<span class="${d&&d.st[s[0]]?"on":""}">${s[1]}</span>`).join("");
+$("starsTxt").textContent=n+(n>1?" étoiles allumées":" étoile allumée")+" sur 12, "+(S.g.dr||0)+" drachmes";
+let g="";for(let i=0;i<12;i++){const a=i*Math.PI/6-Math.PI/2,x=200+128*Math.cos(a),y=160+128*Math.sin(a);g+=`<use href="#st" x="${x-13}" y="${y-13}" width="26" height="26" fill="${i<n?"#ffcc00":"#3550b8"}"/>`}
+$("flag").innerHTML=`<ellipse cx="206" cy="262" rx="92" ry="12" fill="#06185a"/><g transform="rotate(-5 200 160)"><rect x="128" y="62" width="150" height="196" rx="6" fill="#fdfcf6"/><rect x="128" y="62" width="150" height="20" rx="6" fill="#ffcc00"/>${[0,1,2].map(r=>`<text x="142" y="${118+r*50}" font-family="Archivo" font-weight="800" font-size="18" fill="#0b2a8a">${ROM[r]}</text><path d="M170 ${112+r*50}h${88-r*14}M170 ${126+r*50}h${70+r*8}" stroke="#9aa6d4" stroke-width="4" stroke-linecap="round"/>`).join("")}<path d="M245 230l14-14 6 6-14 14z" fill="#0b2a8a"/></g>${g}<use href="#owl" x="262" y="196" width="66" height="66"/>`}
+
+function r0(){const s=S.suj!=null?SUJ[S.suj]:null;
+$("p0").innerHTML=owl("Mardi, ton professeur donnera le sujet et les axes. Ici c'est pareil, chaque sujet arrive avec sa problématique et ses axes imposés. Ton travail, les remplir avec tes idées, tes exemples datés et ton analyse. Tout se fait sans IA, et tout s'enregistre dans ce navigateur.")+
+`<div class="card"><h2>Choisis ton sujet d'entraînement</h2><p class="mute">Tu peux en faire plusieurs, chaque sujet garde son propre brouillon.</p>${SUJ.map((x,i)=>`<label class="suj ${S.suj===i?"on":""}"><input type="radio" name="suj" value="${i}" ${S.suj===i?"checked":""}><span><b>Sujet ${x.id}</b> ${esc(x.t)}<small>${x.axes.length} axes imposés${S.d[i]&&S.d[i].st&&S.d[i].st.e?", déjà envoyé à Greg":""}</small></span></label>`).join("")}</div>`+
+(s?`<div class="card"><h2>Ta feuille de route</h2><p><b>Problématique donnée</b><br>${esc(s.p)}</p><p><b>Axes imposés</b></p>${s.axes.map((a,i)=>`<div class="axe">${ROM[i]}. ${esc(a)}</div>`).join("")}</div><div class="card game"><h2>Chasse aux mots clés</h2><p class="mute">Touche tous les mots qui portent le sens du sujet, ni plus ni moins. C'est le premier geste du jour J.</p><div class="kwb">${s.t.split(/\s+/).map((w,i)=>`<button data-kw="${i}">${esc(w)}</button>`).join("")}</div><div class="row"><button id="chkK">Vérifier</button><button data-goto="1" class="ghost">Je passe au brouillon</button></div><div id="msgK" class="msg"></div></div>`:"")+
+`<div class="card"><h2>Le jour J en deux heures</h2><p class="mute">Si ton devoir dure plus longtemps, garde les mêmes proportions.</p><table>${JOUR.map(j=>`<tr><td class="n">${j[0]}</td><td>${j[1]}</td></tr>`).join("")}</table></div>`}
+
+function r1(){const d=D();if(!d){$("p1").innerHTML=noSuj;return}const s=SUJ[S.suj];
+$("p1").innerHTML=owl(`Sujet ${s.id}. Un bon brouillon se fait en trois temps. Tu décortiques le sujet, tu vides ton sac sans te censurer, puis tu ranges chaque idée dans un axe. Après six idées à toi, le coffre à jokers s'ouvre.`)+
+`<div class="card game"><h2>Frise express</h2><p class="mute">Un bon brouillon est plein de dates. Échauffe ta mémoire, associe chaque événement à son année.</p>${FR.map((f,i)=>`<div class="gl" data-fr="${i}"><span>${esc(f[0])}</span><select data-fry="${i}" aria-label="Année"><option value="">Année...</option>${FRY.map(y=>`<option>${y}</option>`).join("")}</select></div>`).join("")}<div class="row" style="margin-top:10px"><button id="chkF">Vérifier</button></div><div id="msgF" class="msg"></div></div>
+<div class="card"><h2>Temps 1, décortique le sujet</h2><p><b>${esc(s.t)}</b></p>${s.mots.map((m,i)=>fld("mots."+i,`Que veut dire « ${esc(m[0])} » ?`,"Ta définition en une ou deux phrases",2)).join("")}${fld("bornes","Les bornes, où et quand ?","Espace et période",2)}${fld("piege","Le piège du sujet","Ce qu'il ne faut surtout pas faire",2)}
+<div class="row" style="margin-top:12px"><button class="ghost" id="cmpM">Comparer avec Glaukê</button></div><div id="mdl" class="hide">${s.mots.map(m=>`<div class="model"><b>${esc(m[0])}</b> ${esc(m[1])}</div>`).join("")}<div class="model"><b>Bornes</b> ${esc(s.bornes)}</div><div class="model"><b>Piège</b> ${esc(s.piege)}</div></div></div>
+<div class="card"><h2>Temps 2, vide ton sac</h2><p class="mute">Une idée ou un exemple par ligne, avec une date dès que possible. Questions pour t'aider</p><div class="chips">${PROMPTS.map(p=>`<span>${esc(p)}</span>`).join("")}</div>
+<div class="row"><input type="text" id="newI" style="flex:1" placeholder="Exemple, 1979, premier vote direct pour le Parlement européen"><button id="addI">Ajouter</button></div>
+<div id="ideas"></div><div id="jok"></div></div>
+<div class="card"><h2>Temps 3, ton tableau des axes</h2><div id="tab"></div><div class="row" style="margin-top:12px"><button id="valB">Valider mon brouillon</button></div><div id="msgB" class="msg"></div><div id="corB">${cB()}</div></div>`;
+rIdeas()}
+function rIdeas(){const d=D(),s=SUJ[S.suj],own=d.idees.filter(x=>!x.j).length,nj=d.idees.filter(x=>x.j).length;
+$("ideas").innerHTML=d.idees.length?d.idees.map((x,i)=>`<div class="idea"><span>${esc(x.t)}${x.j?'<span class="tag">joker</span>':""}${YEAR.test(x.t)?'<span class="tag">daté</span>':""}</span><select data-ax="${i}" aria-label="Axe de cette idée"><option value="">Ranger dans...</option>${s.axes.map((a,k)=>`<option value="${k}" ${x.ax===String(k)?"selected":""}>Axe ${ROM[k]}</option>`).join("")}<option value="x" ${x.ax==="x"?"selected":""}>Hors sujet</option></select><button class="ghost" data-del="${i}" aria-label="Supprimer">Retirer</button></div>`).join(""):'<p class="mute">Aucune idée pour l\'instant. Lance-toi, même une idée imparfaite compte.</p>';
+$("jok").innerHTML=own<6?`<p class="mute" style="margin-top:12px">Coffre à jokers verrouillé, encore ${6-own} idée${6-own>1?"s":""} à toi pour l'ouvrir.</p>`:`<details style="margin-top:12px"><summary><b>Coffre à jokers ouvert</b>, ${6-nj} joker${6-nj>1?"s":""} restant${6-nj>1?"s":""}</summary><p class="mute">Ces exemples datés viennent du cours. Prends seulement ceux qui servent vraiment ton sujet.</p><div class="joker">${BANK.map((b,i)=>`<button data-jk="${i}" ${nj>=6||d.idees.some(x=>x.t===b)?"disabled":""}>+ ${esc(b)}</button>`).join("")}</div></details>`;
+rTab()}
+function axStat(k){const d=D(),l=d.idees.filter(x=>x.ax===String(k));return{l,n:l.length,y:l.filter(x=>YEAR.test(x.t)).length}}
+function rTab(){const s=SUJ[S.suj];
+$("tab").innerHTML=`<div class="cols">${s.axes.map((a,k)=>{const t=axStat(k);return`<div class="col"><h3>${ROM[k]}. ${esc(a)}</h3><div class="gauge"><span class="${t.n>=3?"y":""}">${t.n} idée${t.n>1?"s":""} sur 3</span><span class="${t.y>=1?"y":""}">${t.y} datée${t.y>1?"s":""}</span></div><ul>${t.l.map(x=>`<li>${esc(x.t)}</li>`).join("")}</ul></div>`}).join("")}</div>`}
+
+function r2(){const d=D();if(!d){$("p2").innerHTML=noSuj;return}const s=SUJ[S.suj];
+$("p2").innerHTML=owl("Pour chaque axe imposé, deux sous-parties, trois si tu as de la matière. Chacune tient en trois lignes, une idée, un exemple daté, une analyse qui relie l'exemple à la problématique. Quand c'est prêt, tu l'envoies à Greg et on le corrige ensemble.")+
+`<div class="card game"><h2>Le prof se trompe</h2><p class="mute">Greg a écrit ce plan à toute vitesse sur le sujet A. Pour chaque sous-partie, dis s'il est correct ou quelle erreur il contient.</p>${PROF.map((p,i)=>`<div class="gl" data-pr="${i}"><span>${esc(p[0])}</span><select data-prs="${i}" aria-label="Diagnostic"><option value="">Ton diagnostic...</option>${ERR.map((e,k)=>`<option value="${k}">${esc(e)}</option>`).join("")}</select></div>`).join("")}<div class="row" style="margin-top:10px"><button id="chkR">Vérifier</button></div><div id="msgR" class="msg"></div></div>
+<div class="card"><p><b>Problématique</b><br>${esc(s.p)}</p></div>`+
+s.axes.map((a,i)=>{const t=axStat(i);return`<div class="card"><h2>Axe ${ROM[i]}</h2><div class="axe">Axe imposé, ${esc(a)}</div>${fld(`plan.${i}.t`,"Ton titre d'axe en phrase argumentée <small>(facultatif mais valorisé)</small>","Une phrase qui affirme une idée",2)}
+${t.n?`<p class="mute" style="margin:10px 0 0">Tes munitions du brouillon</p><div class="chips">${t.l.map(x=>`<span>${esc(x.t)}</span>`).join("")}</div>`:""}
+${[0,1,2].map(j=>`<div class="sp"><h3 style="margin-top:10px">${String.fromCharCode(65+j)}${j===2?" <small>(facultatif)</small>":""}</h3>${fld(`plan.${i}.sp.${j}.idee`,"Idée","L'idée de la sous-partie en une phrase",2)}${fld(`plan.${i}.sp.${j}.ex`,"Exemple(s) daté(s)","Avec la date, le lieu, l'acteur",2)}${fld(`plan.${i}.sp.${j}.an`,"Analyse","En quoi cet exemple prouve l'idée et répond à la problématique",2)}</div>`).join("")}
+${i<s.axes.length-1?fld(`plan.${i}.tr`,`Transition vers l'axe ${ROM[i+1]}`,"Une phrase qui fait le bilan de l'axe et annonce le suivant",2):""}</div>`}).join("")+
+`<div class="card"><div class="row"><button id="valP">Vérifier mon plan</button><button class="ghost hide" id="sendP">Envoyer mon plan à Greg</button><button class="ghost hide" id="copyP">Copier mon plan</button><a class="btn hide" id="waP" href="#">Envoyer par WhatsApp</a></div><div id="msgP" class="msg"></div><div id="corP">${cP()}</div></div>
+<div class="card"><h2>La grille de correction</h2><p class="mute">Coche d'abord seule, puis on la reprend ensemble en visio.</p><table class="grid"><tr><th>Critère</th><th>Moi</th><th>Avec Greg</th></tr>${GRID.map((g,k)=>`<tr><td>${esc(g)}</td><td><input type="checkbox" data-gr="${k}.m" aria-label="Moi" ${d.grid[k+".m"]?"checked":""}></td><td><input type="checkbox" data-gr="${k}.g" aria-label="Avec Greg" ${d.grid[k+".g"]?"checked":""}></td></tr>`).join("")}</table></div>`;
+if(d.st.p)["sendP","copyP","waP"].forEach(x=>$(x).classList.remove("hide"));upWa()}
+
+let ord=null;
+function r3(){const d=D();if(!d){$("p3").innerHTML=noSuj;return}const s=SUJ[S.suj];
+if(!ord){ord=[0,1,2,3,4];for(let i=4;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}if(ord.join()==="0,1,2,3,4")ord.reverse()}
+$("p3").innerHTML=owl("Échauffement d'abord, remets dans l'ordre les cinq briques d'une introduction que tu connais, celle de ton premier exercice. Ensuite, tu construis la tienne brique par brique.")+
+`<div class="card game"><h2>L'intro en désordre</h2><div id="ordL"></div><div class="row"><button id="chkO">Vérifier l'ordre</button></div><div id="msgO" class="msg"></div></div>
+<div class="card"><h2>Ton introduction, sujet ${s.id}</h2><p><b>${esc(s.t)}</b></p>
+${fld("intro.acc","1. Accroche <small>(un fait daté, une citation, un chiffre)</small>","Exemple, en juin 2024, à peine un électeur européen sur deux...",2)}
+${fld("intro.def","2. Définitions des mots du sujet","Reprends tes définitions du brouillon, en phrases",3)}
+${fld("intro.ctx","3. Contexte et bornes","Où, quand, pourquoi ce sujet compte aujourd'hui",2)}
+${fld("intro.pb","4. Problématique <small>(une vraie question)</small>","Reprends ou reformule la problématique donnée",2)}
+<button class="ghost" id="pbGo" style="margin-top:6px">Reprendre la problématique donnée</button>
+${fld("intro.ann","5. Annonce du plan <small>(un temps par axe)</small>","Dans un premier temps... Puis... Enfin...",3)}
+<div class="prev" id="pvI"></div><p class="mute" id="wcI"></p><div class="row"><button id="valI">Valider mon introduction</button></div><div id="msgI" class="msg"></div><div id="corI">${cI()}</div></div>`;
+rOrd();live()}
+function rOrd(){$("ordL").innerHTML=ord.map((k,i)=>`<div class="ord" data-o="${i}"><span>${esc(INTRO_OK[k])}</span><button class="ghost" data-up="${i}" aria-label="Monter">↑</button><button class="ghost" data-dn="${i}" aria-label="Descendre">↓</button></div>`).join("")}
+
+function r4(){QF={};const d=D();if(!d){$("p4").innerHTML=noSuj;return}const s=SUJ[S.suj];
+$("p4").innerHTML=owl("La conclusion, c'est la dernière impression du correcteur. Un bilan qui reprend tes axes, une réponse nette à la problématique, une ouverture datée et pertinente. Petit quiz pour t'échauffer.")+
+`<div class="card game"><h2>Le quiz du dernier mot</h2>${QZ.map((q,i)=>`<div style="margin-bottom:16px"><p><b>${esc(q.q)}</b></p><div class="opts">${q.o.map((o,k)=>`<button data-qz="${i}.${k}">${esc(o)}</button>`).join("")}</div><div class="expl hide" id="ex${i}">${esc(q.e)}</div></div>`).join("")}</div>
+<div class="card"><h2>Ta conclusion, sujet ${s.id}</h2>
+${s.axes.map((a,i)=>fld(`concl.b${i}`,`Bilan de l'axe ${ROM[i]}`,"Ce que tu as démontré dans cet axe, en une phrase",2)).join("")}
+${fld("concl.rep","Réponse à la problématique","Ainsi, ... (une réponse nuancée mais claire)",2)}
+${fld("concl.ouv","Ouverture","Un enjeu proche, actuel et daté, jamais une question au lecteur",2)}
+<div class="prev" id="pvC"></div><div class="row" style="margin-top:12px"><button id="valC">Valider ma conclusion</button></div><div id="msgC" class="msg"></div><div id="corC">${cC()}</div></div>`;live()}
+
+function r5(){const d=D();if(!d){$("p5").innerHTML=noSuj;return}
+$("p5").innerHTML=owl("Dernière ligne droite. Tout ton travail est rassemblé ici. Ajoute ton bilan, puis envoie le tout à Greg. Il te répond sous 24 heures.")+
+`<div class="card game"><h2>Vrai ou faux chrono</h2><p class="mute">Huit affirmations, 60 secondes. Deux drachmes par bonne réponse.</p><div class="vf" id="vfQ">Prête ? Lance le chrono.</div><div class="row"><button id="vfGo">Lancer le chrono</button><button id="vfV" class="hide">Vrai</button><button id="vfF" class="hide">Faux</button><b id="vfT"></b></div><div id="msgV" class="msg"></div></div>
+${STAMPS.every(x=>d.st[x[0]])?`<div class="card dipl"><svg viewBox="0 0 60 60" width="70" height="70" aria-hidden="true"><use href="#owl"/></svg><p class="mute">LaClasseDeGreg décerne le</p><div class="big">Diplôme de la dissertation européenne</div><p>à <b>Maram</b>, pour le sujet ${SUJ[S.suj].id}</p><p>${STAMPS.map(x=>esc(x[3])).join(", ")}</p><p><b>${S.g.dr} drachmes</b> gagnées, 12 étoiles rallumées</p><p class="mute">Signé Glaukê et Greg</p></div>`:`<div class="card"><p class="mute">Ton diplôme apparaîtra ici quand les cinq tampons seront réunis, ${STAMPS.filter(x=>d.st[x[0]]).length} sur 5 pour l'instant.</p></div>`}
+<div class="card"><h2>Mon bilan</h2><label class="lab">Trois mots pour résumer ce que tu retiens<input type="text" data-g="mots3" style="width:100%" value="${esc(S.g.mots3||"")}"></label>
+<label class="lab">Ma confiance pour mardi, sur 10 <input type="number" min="0" max="10" data-g="conf" style="width:90px" value="${esc(S.g.conf||"")}"></label>
+<label class="lab">Ce qui reste flou pour moi<textarea data-g="avis" rows="3">${esc(S.g.avis||"")}</textarea></label>
+<div class="row" style="margin-top:12px"><button id="sendA">Envoyer tout à Greg</button><button class="ghost" id="copyA">Copier tout</button><a class="btn" id="waA" href="#">Envoyer par WhatsApp</a></div><div id="msgA" class="msg"></div>
+<label class="lab">Aperçu de ce que Greg recevra<textarea id="allT" rows="12" readonly></textarea></label></div>`;upAll()}
+
+function compile(all){const s=SUJ[S.suj],d=D(),L=[];const v=p=>String(getP(d,p)||"").trim();
+L.push("OPÉRATION DISSERT, MARAM","Sujet "+s.id+", "+s.t,"Problématique, "+s.p,"");
+if(all){L.push("BROUILLON, DÉFINITIONS");s.mots.forEach((m,i)=>L.push("- "+m[0]+", "+(v("mots."+i)||"...")));L.push("- Bornes, "+(v("bornes")||"..."),"- Piège, "+(v("piege")||"..."),"");
+L.push("BROUILLON, IDÉES PAR AXE");s.axes.forEach((a,k)=>{L.push("Axe "+ROM[k]);axStat(k).l.forEach(x=>L.push("  * "+x.t+(x.j?" (joker)":"")))});L.push("")}
+L.push("PLAN DÉTAILLÉ");s.axes.forEach((a,i)=>{L.push(ROM[i]+". "+(v(`plan.${i}.t`)||a));[0,1,2].forEach(j=>{const id=v(`plan.${i}.sp.${j}.idee`);if(!id&&j===2)return;L.push("  "+String.fromCharCode(65+j)+". "+(id||"..."),"     Exemple, "+(v(`plan.${i}.sp.${j}.ex`)||"..."),"     Analyse, "+(v(`plan.${i}.sp.${j}.an`)||"..."))});const tr=v(`plan.${i}.tr`);if(tr)L.push("  Transition, "+tr)});
+if(all){L.push("","INTRODUCTION",[v("intro.acc"),v("intro.def"),v("intro.ctx"),v("intro.pb"),v("intro.ann")].filter(Boolean).join(" ")||"...","","CONCLUSION",[...s.axes.map((a,i)=>v("concl.b"+i)),v("concl.rep"),v("concl.ouv")].filter(Boolean).join(" ")||"...","","MON BILAN","Trois mots, "+(S.g.mots3||"..."),"Confiance pour mardi, "+(S.g.conf||"...")+" sur 10","Ce qui reste flou, "+(S.g.avis||"..."))}
+return L.join("\n")}
+function upWa(){const a=$("waP");if(a)a.href="https://wa.me/?text="+encodeURIComponent(compile(false).slice(0,3800))}
+function upAll(){if(!$("allT"))return;const t=compile(true);$("allT").value=t;$("waA").href="https://wa.me/?text="+encodeURIComponent(t.slice(0,3800))}
+async function send(all,m){const t=compile(all);m.className="msg";m.textContent="Envoi en cours...";
+try{const r=await fetch("https://formsubmit.co/ajax/laclassedegreg@gmail.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:(all?"Dissertation complète":"Plan détaillé")+" de Maram, sujet "+SUJ[S.suj].id,message:t})});if(!r.ok)throw 0;m.className="msg ok";m.textContent="C'est parti, Greg a bien reçu ton travail.";if(all)stamp("e",keepMsg)}
+catch(e){m.className="msg ko";m.textContent="L'envoi direct ne marche pas depuis cette page. Utilise Copier puis colle dans WhatsApp, ou le bouton WhatsApp. Greg recevra tout pareil.";if(all)stamp("e",keepMsg)}}
+async function copy(all,m){const t=compile(all);try{await navigator.clipboard.writeText(t);m.className="msg ok";m.textContent="Copié. Colle-le dans ta conversation WhatsApp avec Greg."}catch(e){m.className="msg ko";m.textContent="La copie automatique est bloquée. Sélectionne le texte de l'aperçu et copie-le à la main."}}
+
+function live(){const d=D();if(!d)return;const s=SUJ[S.suj];
+if($("pvI")){const t=["acc","def","ctx","pb","ann"].map(k=>val("intro."+k)).filter(Boolean).join(" ");$("pvI").textContent=t||"Ton introduction s'assemble ici au fur et à mesure.";const w=words(t);$("wcI").textContent=w+" mots. Vise entre 130 et 250 mots."}
+if($("pvC")){const t=[...s.axes.map((a,i)=>val("concl.b"+i)),val("concl.rep"),val("concl.ouv")].filter(Boolean).join(" ");$("pvC").textContent=t||"Ta conclusion s'assemble ici."}
+upWa();upAll()}
+
+function showC(id,f){const el=$(id);if(!el)return;el.innerHTML=f();el.scrollIntoView({behavior:"smooth",block:"start"})}
+function keepMsg(){if(cur!==5)return;const m=$("msgA"),t=m.textContent,c=m.className;r5();$("msgA").textContent=t;$("msgA").className=c}
+function say(id,ok,t){const m=$(id);m.className="msg "+(ok?"ok":"ko");m.textContent=t}
+function valB(){const d=D(),s=SUJ[S.suj],miss=[];
+if(s.mots.some((m,i)=>words(val("mots."+i))<4))miss.push("définir chaque mot du sujet en une vraie phrase");
+s.axes.forEach((a,k)=>{const t=axStat(k);if(t.n<3)miss.push(`trouver ${3-t.n} idée(s) de plus pour l'axe ${ROM[k]}`);if(t.y<1)miss.push(`ajouter un exemple daté dans l'axe ${ROM[k]}`)});
+if(d.idees.some(x=>!x.ax))miss.push("ranger toutes tes idées dans un axe");
+if(miss.length)say("msgB",false,"Presque. Il te reste à "+miss.join(", puis ")+".");else{say("msgB",true,"Brouillon validé, trois étoiles rallumées. Ta correction est juste en dessous.");stamp("b",()=>showC("corB",cB))}}
+function valP(){const s=SUJ[S.suj],miss=[];
+s.axes.forEach((a,i)=>{[0,1].forEach(j=>{const L=ROM[i]+String.fromCharCode(65+j);if(words(val(`plan.${i}.sp.${j}.idee`))<4)miss.push(`l'idée de ${L}`);if(!YEAR.test(val(`plan.${i}.sp.${j}.ex`)))miss.push(`une date dans l'exemple de ${L}`);if(words(val(`plan.${i}.sp.${j}.an`))<8)miss.push(`une analyse plus développée en ${L}`)});if(i<s.axes.length-1&&words(val(`plan.${i}.tr`))<5)miss.push(`la transition après l'axe ${ROM[i]}`)});
+if(miss.length)say("msgP",false,"Encore un effort, il manque "+miss.slice(0,4).join(", ")+(miss.length>4?", et "+(miss.length-4)+" autre(s) point(s)":"")+".");
+else{say("msgP",true,"Plan solide. Lis ta correction, envoie ton plan à Greg, puis coche la grille.");stamp("p",()=>showC("corP",cP));["sendP","copyP","waP"].forEach(x=>$(x).classList.remove("hide"))}}
+function valI(){const miss=[];BRIQ.forEach((b,i)=>{if(words(val("intro."+["acc","def","ctx","pb","ann"][i]))<5)miss.push(b.toLowerCase())});
+if(!/\?/.test(val("intro.pb")))miss.push("un point d'interrogation à la problématique");
+if(!YEAR.test(val("intro.acc")+val("intro.ctx")))miss.push("une date dans l'accroche ou le contexte");
+if(miss.length)say("msgI",false,"Il manque encore "+miss.join(", ")+".");else{say("msgI",true,"Introduction validée. Compare-la avec le corrigé juste en dessous.");stamp("i",()=>showC("corI",cI))}}
+function valC(){const s=SUJ[S.suj],miss=[];s.axes.forEach((a,i)=>{if(words(val("concl.b"+i))<5)miss.push("le bilan de l'axe "+ROM[i])});
+if(words(val("concl.rep"))<6)miss.push("une vraie réponse à la problématique");const o=val("concl.ouv");if(words(o)<6)miss.push("une ouverture développée");else if(/\b(vous|tu)\b/i.test(o))miss.push("une ouverture qui ne s'adresse pas au lecteur");
+if(miss.length)say("msgC",false,"Il manque "+miss.join(", ")+".");else{say("msgC",true,"Conclusion validée, ta copie est complète. Dernière étape, l'envoi à Greg.");stamp("c",()=>showC("corC",cC))}}
+
+const R=[r0,r1,r2,r3,r4,r5];let cur=0;
+function show(t){cur=+t;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));document.querySelectorAll(".pane").forEach((p,i)=>p.classList.toggle("hide",i!==cur));R[cur]();try{sessionStorage.setItem(KEY+"t",cur)}catch(e){}}
+
+document.addEventListener("click",e=>{const b=e.target.closest("button,a");if(!b)return;const ds=b.dataset;
+if(b.id==="rewB"){$("rew").classList.add("hide");if(rewNext){const f=rewNext;rewNext=null;f()}}
+else if(ds.kw!=null)b.classList.toggle("sel");
+else if(b.id==="chkK")chkK();else if(b.id==="chkF")chkF();else if(b.id==="chkR")chkR();
+else if(b.id==="vfGo")vfStart();else if(b.id==="vfV"||b.id==="vfF")vfAns(b.id==="vfV"?1:0);
+else if(ds.t!=null)show(ds.t);else if(ds.goto!=null){show(ds.goto);scrollTo({top:$("tabs").offsetTop-10})}
+else if(b.id==="go")unlock();
+else if(b.id==="cmpM")$("mdl").classList.toggle("hide");
+else if(b.id==="addI")addI();
+else if(ds.del!=null){D().idees.splice(+ds.del,1);save();rIdeas()}
+else if(ds.jk!=null){const d=D();d.idees.push({t:BANK[+ds.jk],ax:"",j:true});save();rIdeas();$("jok").querySelector("details").open=true}
+else if(b.id==="valB")valB();else if(b.id==="valP")valP();else if(b.id==="valI")valI();else if(b.id==="valC")valC();
+else if(b.id==="sendP")send(false,$("msgP"));else if(b.id==="copyP")copy(false,$("msgP"));
+else if(b.id==="sendA")send(true,$("msgA"));else if(b.id==="copyA")copy(true,$("msgA"));
+else if(b.id==="waP"||b.id==="waA"){upWa();upAll();if(b.id==="waA")stamp("e",keepMsg)}
+else if(b.id==="pbGo"){const ta=document.querySelector('[data-k="intro.pb"]');ta.value=SUJ[S.suj].p;setP(D(),"intro.pb",ta.value);save();live()}
+else if(ds.up!=null||ds.dn!=null){const i=+(ds.up??ds.dn),j=ds.up!=null?i-1:i+1;if(j<0||j>4)return;[ord[i],ord[j]]=[ord[j],ord[i]];rOrd()}
+else if(b.id==="chkO"){let ok=0;document.querySelectorAll(".ord").forEach((el,i)=>{const g=ord[i]===i;el.classList.toggle("good",g);if(g)ok++});game("ordre",ok===5,10,"Accroche, définitions, contexte, problématique, annonce, tu tiens la recette.");say("msgO",ok===5,ok===5?"Parfait, accroche, définitions, contexte, problématique, annonce. À toi maintenant.":ok+" brique(s) bien placée(s) sur 5. Les vertes sont justes, déplace les autres.")}
+else if(ds.qz){const[i,k]=ds.qz.split(".").map(Number),box=b.parentElement;box.querySelectorAll("button").forEach((x,n)=>{x.classList.remove("good","bad");if(n===QZ[i].c)x.classList.add("good")});if(k!==QZ[i].c)b.classList.add("bad");$("ex"+i).classList.remove("hide");if(!(i in QF))QF[i]=k===QZ[i].c;if(Object.keys(QF).length===3&&Object.values(QF).every(Boolean))game("quiz",true,10,"Trois bonnes réponses du premier coup, tu sais finir une copie.")}
+});
+let QF={},VS=null;
+const nk=w=>w.toLowerCase().replace(/^(l|d)['’]/,"").replace(/[?.,!]/g,"");
+function chkK(){const keys=KW[S.suj];let hit=0,bad=0,tot=0;document.querySelectorAll(".kwb button").forEach(x=>{const k=keys.includes(nk(x.textContent)),sel=x.classList.contains("sel");if(k)tot++;x.classList.remove("good","bad");if(sel&&k){x.classList.add("good");hit++}else if(sel){x.classList.add("bad");bad++}});
+const ok=hit===tot&&!bad;say("msgK",ok,ok?"Bravo, tous les mots clés sont repérés. Chacun devra être défini dans ton introduction.":`${hit} mot(s) clé(s) trouvé(s) sur ${tot}${bad?", et "+bad+" mot(s) sans importance sélectionné(s) en rouge":""}. Réessaie.`);game("kw",ok,10,"Tu as repéré tous les mots clés du sujet.")}
+function chkF(){let ok=0;document.querySelectorAll("[data-fry]").forEach(s=>{const i=+s.dataset.fry,g=+s.value===FR[i][1];s.parentElement.classList.toggle("good",g);s.parentElement.classList.toggle("bad",!g);if(g)ok++});
+say("msgF",ok===FR.length,ok===FR.length?"Six sur six, ta frise est parfaite.":`${ok} sur ${FR.length}. Les cases rouges sont à revoir, ces dates reviendront mardi.`);game("frise",ok===FR.length,10,"Six dates clés de la construction européenne, sans une erreur.")}
+function chkR(){let ok=0;const ex=[];document.querySelectorAll("[data-prs]").forEach(s=>{const i=+s.dataset.prs,g=s.value!==""&&+s.value===PROF[i][1];s.parentElement.classList.toggle("good",g);s.parentElement.classList.toggle("bad",!g);if(g)ok++;else ex.push(PROF[i][0].slice(0,4)+", "+ERR[PROF[i][1]].toLowerCase())});
+say("msgR",ok===PROF.length,ok===PROF.length?"Tu as démasqué toutes les erreurs du prof. Ton œil de correctrice est prêt.":`${ok} sur ${PROF.length}. La correction, ${ex.join(" ; ")}.`);game("prof",ok===PROF.length,10,"Tu as corrigé le plan du prof sans te tromper.")}
+function vfStart(){const o=VF.map((v,i)=>i).sort(()=>Math.random()-.5);VS={o,i:0,sc:0,t:60,err:[]};$("vfGo").classList.add("hide");$("vfV").classList.remove("hide");$("vfF").classList.remove("hide");$("msgV").textContent="";vfShow();clearInterval(window._vfI);window._vfI=setInterval(()=>{VS.t--;$("vfT").textContent=VS.t+" s";if(VS.t<=0)vfEnd()},1000);$("vfT").textContent="60 s"}
+function vfShow(){$("vfQ").textContent=(VS.i+1)+" sur 8. "+VF[VS.o[VS.i]][0]}
+function vfAns(a){if(!VS)return;const q=VF[VS.o[VS.i]];if(a===q[1])VS.sc++;else VS.err.push(q[0]+" "+(q[1]?"Vrai.":"Faux."));VS.i++;if(VS.i>=VF.length)vfEnd();else vfShow()}
+function vfEnd(){clearInterval(window._vfI);if(!VS)return;const sc=VS.sc,er=VS.err;VS=null;$("vfV").classList.add("hide");$("vfF").classList.add("hide");$("vfGo").classList.remove("hide");$("vfGo").textContent="Rejouer";$("vfQ").textContent=sc+" bonne"+(sc>1?"s":"")+" réponse"+(sc>1?"s":"")+" sur 8.";
+say("msgV",sc>=6,er.length?"La correction. "+er.join(" "):"Huit sur huit, sans faute.");game("vf",sc>0,sc*2,sc+" bonnes réponses sur 8 au chrono.")}
+function addI(){const inp=$("newI"),t=inp.value.trim();if(!t)return;D().idees.push({t,ax:"",j:false});save();inp.value="";rIdeas();$("newI").focus()}
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="newI"){e.preventDefault();addI()}if(e.key==="Enter"&&e.target.id==="pw")unlock()});
+document.addEventListener("input",e=>{const el=e.target;
+if(el.dataset.k){setP(D(),el.dataset.k,el.value);save();live()}
+else if(el.dataset.g!=null){S.g[el.dataset.g]=el.value;save();upAll()}});
+document.addEventListener("change",e=>{const el=e.target;
+if(el.name==="suj"){S.suj=+el.value;save();ord=null;r0();hero()}
+else if(el.dataset.ax!=null){D().idees[+el.dataset.ax].ax=el.value;save();rTab()}
+else if(el.dataset.gr!=null){D().grid[el.dataset.gr]=el.checked;save()}});
+function unlock(){if($("pw").value.trim().toLowerCase()==="maram"){$("lock").classList.add("hide");try{sessionStorage.setItem(KEY+"ok","1")}catch(e){}}else $("pwmsg").classList.remove("hide")}
+try{if(sessionStorage.getItem(KEY+"ok"))$("lock").classList.add("hide")}catch(e){}
+hero();let t0=0;try{t0=+(sessionStorage.getItem(KEY+"t")||0)}catch(e){}show(t0||0);
+}
+</script>
+</body>
+</html>
