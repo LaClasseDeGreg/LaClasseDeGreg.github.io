@@ -1,65 +1,166 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grégory Cron · Portfolio pédagogique</title><meta name="description" content="Jeux, enquêtes, expositions, journaux et avis des élèves, le portfolio pédagogique de Grégory Cron.">
-<style>
-:root{--bg:#f6f3ec;--ink:#14213d;--soft:#4a5570;--line:#e3dccd;--gold:#b8901f;--gold2:#e9c46a;--card:#fff;}
+<title>Grégory Cron, professeur d&#x27;histoire-géographie</title><meta name="description" content="Jeux en ligne, enquêtes, projets, publications et avis des élèves et des parents. Le portfolio de Grégory Cron.">
+<meta property="og:title" content="Grégory Cron, professeur d&#x27;histoire-géographie"><meta property="og:description" content="Jeux en ligne, enquêtes, projets, publications et avis des élèves et des parents. Le portfolio de Grégory Cron."><meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"><style>
+:root{--ink:#102a33;--lagoon:#1f7a7a;--paper:#f3f5f2;--white:#fff;--route:#c2412d;--muted:#56676c;--line:#d6dedc;
+--serif:'Spectral',Georgia,serif;--sans:'Source Sans 3','Segoe UI',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.top{background:var(--ink);color:#fff}
-.top .bar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;max-width:1080px;margin:0 auto;font-size:.85rem}
-.top .brand{font-weight:800;letter-spacing:.04em;text-decoration:none}
-.top .brand span{color:var(--gold2)}
-.top nav a{color:#cfd6e6;text-decoration:none;margin-left:18px;font-weight:600}
-.top nav a:hover{color:var(--gold2)}
-.hero{background:linear-gradient(160deg,#14213d 0%,#1f3461 60%,#2b4479 100%);color:#fff;padding:54px 0 64px}
-.hero .kicker{color:var(--gold2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
-.hero h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.15;margin:10px 0 12px;font-weight:800}
-.hero p{max-width:720px;color:#d7deee;font-size:1.05rem}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:-38px;position:relative}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 8px 24px rgba(20,33,61,.08)}
-.stat b{display:block;font-size:1.9rem;color:var(--ink);line-height:1.1}
-.stat span{font-size:.85rem;color:var(--soft)}
-h2.sec{font-size:1.5rem;margin:56px 0 6px;scroll-margin-top:20px}
-p.lead{color:var(--soft);max-width:760px;margin-bottom:20px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:22px}
-.tile{position:relative;display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 50px;overflow:hidden;transition:transform .18s,box-shadow .18s,border-color .18s;min-height:178px}
-.tile:hover,.tile:focus-visible{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,33,61,.12);border-color:var(--gold);outline:none}
-.tile .n{font-size:.72rem;font-weight:800;letter-spacing:.12em;color:var(--gold)}
-.tile h3{font-size:1.25rem;margin:6px 0 8px}
-.tile p{color:var(--soft);font-size:.92rem}
-.tile .go{position:absolute;right:20px;bottom:16px;font-weight:800;color:var(--gold);font-size:.85rem}
-.tile.dark{background:var(--ink);border-color:var(--ink);color:#fff}
-.tile.dark p{color:#cdd5e6}.tile.dark .n,.tile.dark .go{color:var(--gold2)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column}
-.card .tag{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
-.card h4{font-size:1.08rem;margin:6px 0 6px}
-.card p{color:var(--soft);font-size:.9rem;flex:1}
-.links{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
-.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:999px;background:var(--ink);color:#fff}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
-.btn:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
-.foot{margin-top:70px;padding:30px 0 40px;border-top:1px solid var(--line);color:var(--soft);font-size:.85rem;text-align:center}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{font-family:var(--sans);font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--white)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--lagoon);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--route);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;letter-spacing:-.01em}
+/* header */
+.site{position:sticky;top:0;z-index:10;background:rgba(16,42,51,.97);color:#fff;backdrop-filter:blur(6px)}
+.site .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:20px}
+.site .me{font-family:var(--serif);font-size:1.15rem;color:#fff;text-decoration:none;white-space:nowrap}
+.site nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.site nav a{color:#c5d3d3;text-decoration:none;font-size:.95rem;white-space:nowrap}
+.site nav a:hover,.site nav a[aria-current]{color:#fff}
+/* hero */
+.hero{background:var(--ink);color:#fff;padding:84px 0 72px}
+.hero h1{font-size:clamp(3.2rem,9vw,7rem);font-weight:400;letter-spacing:-.025em}
+.hero .role{font-size:clamp(1.1rem,2vw,1.35rem);color:#d9e4e3;max-width:40ch;margin-top:18px;line-height:1.45}
+.route{margin-top:64px}
+.route p{color:#9fb5b5;font-size:.95rem;margin-bottom:22px}
+.route ol{list-style:none;display:grid;grid-template-columns:repeat(8,1fr);position:relative}
+.route ol::before{content:"";position:absolute;left:6px;right:6px;top:6px;height:2px;background:linear-gradient(90deg,var(--route) 0 100%);opacity:.9}
+.route li{position:relative;padding-top:26px;padding-right:10px}
+.route li::before{content:"";position:absolute;top:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid var(--route)}
+.route li.now::before{background:var(--route);box-shadow:0 0 0 6px rgba(194,65,45,.25)}
+.route b{display:block;font-family:var(--serif);font-weight:500;font-size:1.12rem;line-height:1.2}
+.route span{font-size:.85rem;color:#9fb5b5}
+.route li.now span{color:#f0b3a8}
+/* figures */
+.figs{background:var(--paper);border-bottom:1px solid var(--line)}
+.figs .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.fig{padding:30px 26px 30px 0;border-right:1px solid var(--line);margin-right:26px}
+.fig:last-child{border-right:0;margin-right:0}
+.fig b{display:block;font-family:var(--serif);font-weight:500;font-size:2.3rem;line-height:1}
+.fig span{display:block;margin-top:8px;color:var(--muted);font-size:.95rem;line-height:1.4}
+/* sections */
+.sec{padding:96px 0 0;scroll-margin-top:60px}
+.sec .wrap{display:grid;grid-template-columns:300px 1fr;gap:56px}
+.sec h2{font-size:clamp(1.9rem,3.2vw,2.5rem)}
+.sec .intro{color:var(--muted);margin-top:16px;max-width:34ch}
+.side{position:sticky;top:96px;align-self:start}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 18px}
+.shot{text-decoration:none;color:var(--ink)}
+.shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px;transition:transform .2s,box-shadow .2s}
+.shot:hover img{transform:translateY(-3px);box-shadow:0 12px 26px rgba(16,42,51,.16)}
+.shot strong{display:block;font-family:var(--serif);font-weight:500;font-size:1.1rem;margin-top:12px;line-height:1.25}
+.shot small{color:var(--muted);font-size:.9rem}
+.more{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px 28px}
+.cta{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:4px}
+.cta:hover{background:var(--lagoon);color:#fff}
+.more a:not(.cta){align-self:center}
+.items{border-bottom:1px solid var(--line)}
+.item{border-top:1px solid var(--line);padding:26px 0;display:grid;grid-template-columns:1fr 220px;gap:28px;align-items:start}
+.item.noimg{grid-template-columns:1fr}
+.item h3{font-size:1.4rem}
+.item .ctx{color:var(--muted);font-size:.93rem;margin-top:4px}
+.item p{margin-top:10px;max-width:62ch}
+.item .links{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:600;font-size:.98rem}
+.item img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px}
+/* voices band */
+.voices{margin-top:110px;background:var(--ink);color:#fff;padding:90px 0}
+.voices .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:64px;align-items:center}
+.voices blockquote{font-family:var(--serif);font-size:clamp(1.5rem,2.8vw,2.15rem);line-height:1.3;font-weight:400}
+.voices cite{display:block;margin-top:20px;font-style:normal;color:#9fb5b5}
+.voices .nums{display:grid;gap:26px}
+.voices .nums b{font-family:var(--serif);font-weight:500;font-size:3rem;line-height:1;display:block}
+.voices .nums span{color:#c5d3d3}
+.voices .cta{background:#fff;color:var(--ink);margin-top:8px;justify-self:start}
+.voices .cta:hover{background:var(--route);color:#fff}
+.foot{padding:48px 0 56px;color:var(--muted);font-size:.95rem}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-top:28px}
+/* sub-page hero */
+.phero{background:var(--ink);color:#fff;padding:70px 0 60px}
+.phero h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:400}
+.phero p{color:#d9e4e3;max-width:58ch;margin-top:16px;font-size:1.1rem}
+/* games page */
+.lvl{padding:64px 0 0;scroll-margin-top:60px}
+.lvl h2{font-size:1.9rem}
+.lvl h2 span{color:var(--muted);font-size:1.15rem;font-family:var(--sans);font-weight:400;margin-left:10px}
+.glist{margin-top:18px;border-bottom:1px solid var(--line)}
+.game{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;border-top:1px solid var(--line);padding:20px 0;text-decoration:none;color:var(--ink)}
+.game h3{font-size:1.3rem}
+.game p{color:var(--muted);margin-top:4px;max-width:64ch}
+.game .k{font-size:.9rem;color:var(--lagoon);font-weight:600}
+.game .play{font-weight:700;color:#fff;background:var(--ink);padding:10px 18px;border-radius:4px;white-space:nowrap}
+.game:hover .play{background:var(--lagoon)}
+.jump{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-weight:600}
+/* avis page */
+.kfig{display:grid;grid-template-columns:repeat(4,1fr);margin-top:0}
+.dist{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:24px}
+.dcard{padding:26px 24px 26px 0;border-right:1px solid var(--line);margin-right:24px}
+.dcard:last-child{border-right:0;margin-right:0}
+.dcard .who{color:var(--lagoon);font-weight:700;font-size:.95rem}
+.dcard h3{font-size:1.15rem;margin:4px 0 12px;min-height:2.6em}
+.dcard .big{font-family:var(--serif);font-size:3rem;line-height:1}
+.dcard .big small{font-size:1.1rem;color:var(--muted)}
+.dcard p{color:var(--muted);font-size:.92rem;margin:8px 0 12px}
+.drow{display:grid;grid-template-columns:48px 1fr 26px;gap:8px;align-items:center;font-size:.85rem;padding:3px 0}
+.drow b{text-align:right}
+.track{height:6px;background:#e4eaea;border-radius:9px;overflow:hidden}.fill{height:100%;background:var(--lagoon)}
+.quotes{columns:2 380px;column-gap:48px;margin-top:28px}
+.q{break-inside:avoid;margin:0 0 34px;padding-left:20px;border-left:2px solid var(--route)}
+.q blockquote{font-family:var(--serif);font-size:1.22rem;line-height:1.45}
+.q figcaption{margin-top:8px;color:var(--muted);font-size:.93rem}
+.block{padding:76px 0 0}
+.block h2{font-size:clamp(1.8rem,3vw,2.3rem)}
+.block .intro{color:var(--muted);margin-top:10px;max-width:70ch}
+@media (max-width:960px){
+ .route ol{grid-template-columns:1fr;gap:18px}
+ .route ol::before{left:6px;right:auto;top:6px;bottom:6px;width:2px;height:auto}
+ .route li{padding:0 0 0 34px}
+ .figs .wrap,.kfig,.dist{grid-template-columns:1fr 1fr}
+ .fig:nth-child(2n),.dcard:nth-child(2n){border-right:0;margin-right:0}
+ .sec .wrap,.voices .wrap{grid-template-columns:1fr;gap:28px}
+ .side{position:static}
+ .sec .intro{max-width:60ch}
+ .shots{grid-template-columns:1fr 1fr}
+ .item{grid-template-columns:1fr}
+ .item img{max-width:420px}
+}
+@media (max-width:560px){
+ .wrap{padding:0 20px}
+ .shots{grid-template-columns:1fr}
+ .figs .wrap,.kfig,.dist{grid-template-columns:1fr}
+ .fig,.dcard{border-right:0;margin-right:0;border-bottom:1px solid var(--line)}
+ .game{grid-template-columns:1fr}
+ .site nav{gap:16px}
+}
 </style></head><body>
-<header class="top"><div class="bar"><a class="brand" href="../portfolio/">La Classe de <span>Greg</span></a><nav><a href="../portfolio/" aria-current=page>Portfolio</a><a href="../jeux/">Jeux</a><a href="../avis/">Avis</a></nav></div></header>
-<section class="hero"><div class="wrap"><div class="kicker">Portfolio pédagogique</div>
-<h1>Apprendre en jouant,<br>en enquêtant, en créant.</h1>
-<p>Je suis Grégory Cron, professeur d'histoire-géographie, d'EMC, d'HGGSP et de SES dans le réseau AEFE. Voici ce que je construis avec mes élèves, des jeux en ligne aux enquêtes, des expositions aux journaux.</p></div></section>
-<main class="wrap">
-<div class="stats">
-<div class="stat"><b>23</b><span>jeux et parcours en ligne</span></div>
-<div class="stat"><b>9,9/10</b><span>note des parents, juin 2026</span></div>
-<div class="stat"><b>9,5/10</b><span>note des élèves, juin 2026</span></div>
-<div class="stat"><b>Argent</b><span>finale mondiale du Pentathlon HGGSP AEFE</span></div>
-</div>
-<div class="tiles"><a class="tile dark" href="../jeux/"><div class="n">01</div><h3>Jeux et parcours numériques</h3><p>23 jeux, escape games, enquêtes et parcours de révision, du 6e à la 1re.</p><span class="go">Ouvrir →</span></a><a class="tile" href="#enquetes"><div class="n">02</div><h3>Enquêtes en sciences sociales</h3><p>Des élèves qui construisent un questionnaire, collectent des données et rendent leurs résultats à la communauté.</p><span class="go">Voir →</span></a><a class="tile" href="#projets"><div class="n">03</div><h3>Expositions et projets</h3><p>Expositions d&#x27;élèves, Exposition universelle, GeoNight, simulations de COP et concours.</p><span class="go">Voir →</span></a><a class="tile" href="#medias"><div class="n">04</div><h3>Journaux, newsletters et vidéos</h3><p>Pasteur News, L&#x27;ODDysée d&#x27;Hugo, carnet de bord et galerie vidéo des projets.</p><span class="go">Voir →</span></a><a class="tile dark" href="../avis/"><div class="n">05</div><h3>Avis des élèves et des parents</h3><p>Le questionnaire de fin d&#x27;année à Gammarth, 49 réponses, notes et extraits.</p><span class="go">Ouvrir →</span></a><a class="tile" href="#ressources"><div class="n">06</div><h3>Ressources pour les élèves</h3><p>Sélections de ressources par niveau, jeux de piste et jeux sur les compétences psychosociales.</p><span class="go">Voir →</span></a></div>
-<h2 class="sec" id="enquetes">Enquêtes en sciences sociales</h2><p class="lead">Faire des élèves de vrais enquêteurs, qui posent une question, construisent un questionnaire, analysent les réponses et rendent compte de leurs résultats.</p><div class="grid"><div class="card"><div class="tag">2nde SES · Lycée Victor Hugo · 2026</div><h4>Opération Écran, boulot, dodo</h4><p>Une enquête sociologique menée par les élèves de 2nde A et 2nde B sur les écrans, le sommeil, le travail scolaire et le bien-être. Questionnaire en français, en bulgare et en anglais auprès des élèves et des parents, rapport remis à la direction et restitution publique.</p><div class=links><a class="btn" href="../enquete-ecrans/resultats.html" target="_blank" rel="noopener">Voir les résultats</a><a class="btn ghost" href="../enquete-ecrans/" target="_blank" rel="noopener">Le questionnaire</a></div></div><div class="card"><div class="tag">2nde SES · Lycée Victor Hugo · 2026</div><h4>Sofia à vélo, l&#x27;affaire des vélos fantômes</h4><p>Une enquête jouée où chaque élève endosse trois casquettes, économiste, sociologue et politiste, pour comprendre la démarche des sciences sociales.</p><div class=links><a class="btn" href="../sofia-velo.html" target="_blank" rel="noopener">Ouvrir l&#x27;enquête</a></div></div><div class="card"><div class="tag">2nde SES · Lycée Victor Hugo · 2026</div><h4>Derrière l&#x27;écran, les réseaux sociaux</h4><p>Par groupes, les élèves enquêtent sur un réseau social et répondent à une question, ce réseau est-il une instance de socialisation ? Ils en font de grands panneaux pour une campagne d&#x27;information dans tout le lycée.</p></div><div class="card"><div class="tag">6e, 3e et 1re · Lycée Louis Pasteur · 2026</div><h4>Questionnaire de fin d&#x27;année sur mon enseignement</h4><p>Un questionnaire anonyme proposé aux élèves et à leurs familles pour évaluer mes cours et ajuster ma pratique. 49 réponses.</p><div class=links><a class="btn" href="../avis/" target="_blank" rel="noopener">Voir les résultats</a></div></div></div>
-<h2 class="sec" id="projets">Expositions et projets</h2><p class="lead">Des projets qui sortent de la classe et donnent aux élèves un public, des visiteurs, un jury ou un partenaire.</p><div class="grid"><div class="card"><div class="tag">4e · Lycée Victor Hugo · 2026</div><h4>Opération Chaînes brisées</h4><p>Les élèves créent l&#x27;Organisation Victor Hugo contre l&#x27;esclavage moderne, présentent leurs recherches en classe et réalisent une exposition sur les formes actuelles d&#x27;exploitation humaine, en lien avec la séquence sur la traite au XVIIIe siècle.</p></div><div class="card"><div class="tag">4e géographie · Lycée Victor Hugo · 2026</div><h4>Sofia 2050, ma ville idéale</h4><p>Un projet d&#x27;urbanisme où les élèves imaginent la Sofia de demain, fabriquent leurs façades et défendent leur projet à l&#x27;oral.</p></div><div class="card"><div class="tag">1re · Lycée Victor Hugo · 2026-2027</div><h4>Exposition sur les droits des femmes</h4><p>Les élèves de 1re présentent des figures internationales de la lutte pour les droits des femmes, puis accueillent les plus jeunes pour échanger avec eux.</p></div><div class="card"><div class="tag">6e, histoire-géographie et anglais · Lycée Louis Pasteur · 2024</div><h4>La merveilleuse Exposition universelle du LPG</h4><p>Les trois classes de 6e deviennent ambassadrices de onze pays. Elles tiennent des stands en français et en anglais pour accueillir les CM1 et CM2 et préparer leur entrée au collège.</p><div class=links><a class="btn" href="https://drive.google.com/file/d/1v_Dz5moCcpYdX5lSM1kt2e9kGBHsrasT/view" target="_blank" rel="noopener">La vidéo</a></div></div><div class="card"><div class="tag">Du CE1 à la 3e · Lycée Louis Pasteur · 2026</div><h4>GeoNight 2026</h4><p>Une nuit de la géographie mondiale vécue par tout l&#x27;établissement, du CE1 à la 3e. Deux éditions à Gammarth, une troisième en préparation à Sofia pour 2027.</p><div class=links><a class="btn" href="../geonight-lpg-2026.html" target="_blank" rel="noopener">La page</a><a class="btn ghost" href="https://drive.google.com/file/d/1olp8mvuYmuOCzbheibnqkiOnzS3M8egZ/view" target="_blank" rel="noopener">La vidéo</a></div></div><div class="card"><div class="tag">Lycée Louis Pasteur · 2026</div><h4>Simulation de COP biodiversité</h4><p>Les élèves négocient comme des délégations à l&#x27;Institut français de Tunis. Une nouvelle simulation se prépare avec l&#x27;Institut français de Sofia pour avril 2027.</p></div><div class="card"><div class="tag">1re HGGSP · AEFE · 2026</div><h4>Médaille d&#x27;argent au Pentathlon HGGSP</h4><p>Nos élèves de Gammarth décrochent la médaille d&#x27;argent à la finale mondiale du Pentathlon HGGSP de l&#x27;AEFE.</p></div></div>
-<h2 class="sec" id="medias">Journaux, newsletters et vidéos</h2><p class="lead">Écrire pour être lu, en français et dans les langues de l'établissement.</p><div class="grid"><div class="card"><div class="tag">Journal des élèves · Lycée Louis Pasteur · 2025</div><h4>Pasteur News</h4><p>Le journal des élèves du lycée, trois numéros parus en 2025.</p><div class=links><a class="btn" href="https://drive.google.com/drive/folders/1Pl4br6scFst2gQm_fKHNAGWN1H8UqUAZ" target="_blank" rel="noopener">Lire les 3 numéros</a></div></div><div class="card"><div class="tag">Newsletter EDD · Lycée Victor Hugo · 2026</div><h4>L&#x27;ODDysée d&#x27;Hugo</h4><p>La newsletter développement durable du lycée, en français, en anglais et en bulgare.</p><div class=links><a class="btn" href="../oddysee-hugo-ed1/" target="_blank" rel="noopener">Français</a><a class="btn ghost" href="../oddysee-hugo-ed1/en/" target="_blank" rel="noopener">English</a><a class="btn ghost" href="../oddysee-hugo-ed1/bg/" target="_blank" rel="noopener">Български</a></div></div><div class="card"><div class="tag">HGEMC · Lycée Louis Pasteur · 2026</div><h4>Carnet de bord du printemps 2026</h4><p>Une saison de projets en histoire-géographie racontée aux familles, de la GeoNight au Pentathlon.</p><div class=links><a class="btn" href="../hgemc-lpg-printemps-2026.html" target="_blank" rel="noopener">Ouvrir</a></div></div><div class="card"><div class="tag">Vidéo · 2024-2026</div><h4>Galerie vidéo des projets</h4><p>Les projets réalisés avec les élèves, en images.</p><div class=links><a class="btn" href="https://drive.google.com/drive/folders/1Z9s5day6RUJM7Ac9AH94-HwDzJxuCZe5" target="_blank" rel="noopener">Voir la galerie</a></div></div></div>
-<h2 class="sec" id="ressources">Ressources pour les élèves</h2><p class="lead">Des outils pour réviser en autonomie, à la maison comme en classe.</p><div class="grid"><div class="card"><div class="tag">Compétences psychosociales</div><h4>Jeux numériques sur les CPS</h4><p>Des exemples de jeux numériques conçus pour développer les compétences psychosociales des élèves.</p><div class=links><a class="btn" href="https://drive.google.com/file/d/1I0L7xZ7e0L4ndr8gxSDTFmF9v2si-2AI/view" target="_blank" rel="noopener">Voir les exemples</a></div></div><div class="card"><div class="tag">Géographie</div><h4>De Monastir à la Thaïlande</h4><p>Un jeu de piste interactif pour comprendre la vie sur un littoral touristique.</p><div class=links><a class="btn" href="https://drive.google.com/file/d/1im4aTXyoQhwrfLW-0pW15DFn9bfRGy7n/view" target="_blank" rel="noopener">Ouvrir</a></div></div><div class="card"><div class="tag">Sélections par niveau</div><h4>Ressources numériques</h4><p>Vidéos, jeux et escape games choisis pour chaque niveau.</p><div class=links><a class="btn" href="https://docs.google.com/document/d/1HAlxCGk73VaQ47j0-fcqZp3IqnCivWVjHiZPDoHg6S4/view" target="_blank" rel="noopener">6e</a><a class="btn ghost" href="https://docs.google.com/document/d/1z66Md88SIpcXQf5IkB83cm7VcIWUaKDZiqsT14tKSQE/view" target="_blank" rel="noopener">3e</a><a class="btn ghost" href="https://docs.google.com/document/d/1FmN2LjbeJfbYZKYesUk1EXhyvg28Gtx7GS9VcebrPcw/view" target="_blank" rel="noopener">1re HGGSP</a></div></div><div class="card"><div class="tag">3e</div><h4>Réviser le DNB</h4><p>Quatre applications pour réviser l&#x27;histoire, la géographie, l&#x27;EMC et le développement construit.</p><div class=links><a class="btn" href="../dnb/" target="_blank" rel="noopener">Ouvrir</a></div></div></div>
+<header class="site"><div class="wrap"><a class="me" href="../portfolio/">Grégory Cron</a><nav aria-label="Sections"><a href="../jeux/">Jeux</a><a href="../portfolio/#enquetes">Enquêtes</a><a href="../portfolio/#projets">Projets</a><a href="../portfolio/#publications">Publications</a><a href="../avis/">Avis</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<h1>Grégory Cron</h1>
+<p class="role">Professeur d'histoire-géographie, d'EMC, d'HGGSP et de SES. Avec mes élèves, je conçois des jeux, des enquêtes, des expositions et des journaux.</p>
+<div class="route"><p>Là où j'ai enseigné, de l'Alliance française de La Havane au Lycée Victor Hugo de Sofia</p><ol><li><b>La Havane</b><span>Cuba</span></li><li><b>Islamabad</b><span>Pakistan</span></li><li><b>Mayotte</b><span>France</span></li><li><b>Amman</b><span>Jordanie</span></li><li><b>Cap-Vert</b><span>École Les Alizés</span></li><li><b>Dakhla</b><span>Maroc</span></li><li><b>Gammarth</b><span>Tunisie</span></li><li class=now><b>Sofia</b><span>Bulgarie, aujourd&#x27;hui</span></li></ol></div>
+</div></section>
+<div class="figs"><div class="wrap">
+<div class="fig"><b>23</b><span>jeux et parcours en ligne, de la 6e à la 1re</span></div>
+<div class="fig"><b>9,9/10</b><span>note globale des parents d'élèves, juin 2026</span></div>
+<div class="fig"><b>9,5/10</b><span>note globale des élèves, juin 2026</span></div>
+<div class="fig"><b>Argent</b><span>finale mondiale du Pentathlon HGGSP de l'AEFE</span></div>
+</div></div>
+<section class="sec" id="jeux"><div class="wrap"><div class="side"><h2>Jeux en ligne</h2><p class="intro">Escape games, enquêtes, simulations et parcours de révision, que les élèves utilisent en classe comme à la maison.</p></div><div><div class="shots"><a class="shot" href="../escape-revolution/"><img src="img/archives.jpg" alt="Écran d'accueil du jeu Les Archives brûlent à l&#x27;aube" loading="lazy" width="800" height="500"><strong>Les Archives brûlent à l&#x27;aube</strong><small>Escape game, Révolution française, 4e</small></a><a class="shot" href="../chronopolis-urbanisation/"><img src="img/chronopolis.jpg" alt="Écran d'accueil du jeu Chronopolis" loading="lazy" width="800" height="500"><strong>Chronopolis</strong><small>Révision gamifiée, géographie 4e</small></a><a class="shot" href="../D%C3%A9fi%20M%C3%A9gapoles.html"><img src="img/megapoles.jpg" alt="Écran d'accueil du jeu Défi Mégapoles" loading="lazy" width="800" height="500"><strong>Défi Mégapoles</strong><small>Jeu d&#x27;équipe, géographie 4e</small></a><a class="shot" href="../Operation_LIBRESTAN.html"><img src="img/librestan.jpg" alt="Écran d'accueil du jeu Opération Librestan" loading="lazy" width="800" height="500"><strong>Opération Librestan</strong><small>Mission, guerre froide et décolonisation, 3e</small></a><a class="shot" href="../mission-valmy.html"><img src="img/valmy.jpg" alt="Écran d'accueil du jeu Mission Valmy" loading="lazy" width="800" height="500"><strong>Mission Valmy</strong><small>Récit interactif, histoire 4e</small></a><a class="shot" href="../LaClasseDeGreg_Depute_EU_FINAL.html"><img src="img/depute.jpg" alt="Écran d'accueil du jeu Député européen" loading="lazy" width="800" height="500"><strong>Député européen</strong><small>Simulation, projet européen, 3e</small></a></div><div class="more"><a class="cta" href="../jeux/">Voir les 23 jeux, classés par niveau</a>
+<a href="https://drive.google.com/file/d/1I0L7xZ7e0L4ndr8gxSDTFmF9v2si-2AI/view" target="_blank" rel="noopener">Jeux sur les compétences psychosociales</a></div></div></div></section>
+<section class="sec" id="enquetes"><div class="wrap"><div class="side"><h2>Enquêtes en sciences sociales</h2><p class="intro">Poser une question, construire un questionnaire, analyser les réponses, puis rendre compte de ses résultats à la communauté scolaire.</p></div><div><div class="items"><article class="item noimg"><div><h3>Opération Écran, boulot, dodo</h3><div class="ctx">2nde A et 2nde B, sciences économiques et sociales, Lycée Victor Hugo de Sofia, 2026</div><p>Une enquête sociologique sur les écrans, le sommeil, le travail scolaire et le bien-être. Les élèves construisent un questionnaire en français, en bulgare et en anglais, interrogent élèves et parents, analysent les réponses puis remettent un rapport à la direction.</p><div class=links><a href="../enquete-ecrans/">Le questionnaire en ligne</a></div></div></article><article class="item noimg"><div><h3>Sofia à vélo, l&#x27;affaire des vélos fantômes</h3><div class="ctx">2nde, sciences économiques et sociales, Lycée Victor Hugo de Sofia, 2026</div><p>Une enquête jouée où chaque élève endosse tour à tour le regard de l&#x27;économiste, du sociologue et du politiste.</p><div class=links><a href="../sofia-velo.html">Ouvrir l&#x27;enquête</a></div></div></article><article class="item noimg"><div><h3>Derrière l&#x27;écran</h3><div class="ctx">2nde, sciences économiques et sociales, Lycée Victor Hugo de Sofia, 2026</div><p>Par groupes, les élèves enquêtent sur un réseau social pour savoir s&#x27;il agit comme une instance de socialisation, puis en tirent de grands panneaux pour une campagne d&#x27;information dans tout le lycée.</p></div></article></div></div></div></section>
+<section class="sec" id="projets"><div class="wrap"><div class="side"><h2>Projets et expositions</h2><p class="intro">Des projets qui sortent de la classe et donnent aux élèves un vrai public.</p></div><div><div class="items"><article class="item noimg"><div><h3>Médaille d&#x27;argent au Pentathlon HGGSP</h3><div class="ctx">1re spécialité HGGSP, Lycée Louis Pasteur de Gammarth, 2026</div><p>Mes élèves décrochent la médaille d&#x27;argent à la finale mondiale du Pentathlon HGGSP organisé par l&#x27;AEFE.</p></div></article><article class="item"><div><h3>GeoNight</h3><div class="ctx">Du CE1 à la 3e, Lycée Louis Pasteur de Gammarth, 2025 et 2026</div><p>Une nuit mondiale de la géographie vécue par tout l&#x27;établissement, deux années de suite. Une troisième édition se prépare à Sofia pour 2027.</p><div class=links><a href="../geonight-lpg-2026.html">La page de l&#x27;édition 2026</a><a href="https://drive.google.com/file/d/1olp8mvuYmuOCzbheibnqkiOnzS3M8egZ/view" target=_blank rel=noopener>La vidéo</a></div></div><img src="img/geonight.jpg" alt="GeoNight" loading="lazy" width="800" height="500"></article><article class="item noimg"><div><h3>Opération Chaînes brisées</h3><div class="ctx">4e, histoire et EMC, Lycée Victor Hugo de Sofia, 2026</div><p>Les élèves fondent l&#x27;Organisation Victor Hugo contre l&#x27;esclavage moderne, présentent leurs recherches et réalisent une exposition sur les formes actuelles d&#x27;exploitation humaine, dans le prolongement du cours sur la traite au XVIIIe siècle.</p></div></article><article class="item noimg"><div><h3>Sofia 2050, ma ville idéale</h3><div class="ctx">4e, géographie, Lycée Victor Hugo de Sofia, 2026</div><p>Les élèves imaginent la ville de demain, fabriquent leurs façades et défendent leur projet d&#x27;urbanisme à l&#x27;oral.</p></div></article><article class="item noimg"><div><h3>La merveilleuse Exposition universelle</h3><div class="ctx">6e, histoire-géographie et anglais, Lycée Louis Pasteur de Gammarth, 2024</div><p>Les trois classes de 6e deviennent ambassadrices de onze pays et tiennent des stands en français et en anglais pour accueillir les CM1 et les CM2.</p><div class=links><a href="https://drive.google.com/file/d/1v_Dz5moCcpYdX5lSM1kt2e9kGBHsrasT/view" target=_blank rel=noopener>La vidéo</a></div></div></article><article class="item noimg"><div><h3>Simulations de COP</h3><div class="ctx">Lycée Louis Pasteur de Gammarth, 2026, puis Lycée Victor Hugo de Sofia, 2027</div><p>Les élèves négocient comme des délégations nationales, à l&#x27;Institut français de Tunis puis bientôt à l&#x27;Institut français de Sofia.</p></div></article><article class="item noimg"><div><h3>Exposition sur les droits des femmes</h3><div class="ctx">1re, Lycée Victor Hugo de Sofia, 2026-2027</div><p>Les élèves présentent des figures internationales de la lutte pour les droits des femmes puis accueillent les plus jeunes pour en discuter.</p></div></article></div></div></div></section>
+<section class="sec" id="publications"><div class="wrap"><div class="side"><h2>Publications</h2><p class="intro">Écrire pour être lu, dans les langues de l&#x27;établissement.</p></div><div><div class="items"><article class="item"><div><h3>L&#x27;ODDysée d&#x27;Hugo</h3><div class="ctx">Newsletter développement durable du Lycée Victor Hugo de Sofia, 2026</div><p>Une newsletter écrite avec les éco-délégués et publiée en trois langues.</p><div class=links><a href="../oddysee-hugo-ed1/">Lire en français</a><a href="../oddysee-hugo-ed1/en/">In English</a><a href="../oddysee-hugo-ed1/bg/">На български</a></div></div><img src="img/oddysee.jpg" alt="L&#x27;ODDysée d&#x27;Hugo" loading="lazy" width="800" height="500"></article><article class="item"><div><h3>Carnet de bord du printemps 2026</h3><div class="ctx">Histoire-géographie, Lycée Louis Pasteur de Gammarth</div><p>Une saison de projets racontée aux familles, de la GeoNight à la finale du Pentathlon.</p><div class=links><a href="../hgemc-lpg-printemps-2026.html">Ouvrir le carnet</a></div></div><img src="img/carnet.jpg" alt="Carnet de bord du printemps 2026" loading="lazy" width="800" height="500"></article><article class="item noimg"><div><h3>Pasteur News</h3><div class="ctx">Journal des élèves du Lycée Louis Pasteur de Gammarth, 2025</div><p>Trois numéros parus au cours de l&#x27;année.</p><div class=links><a href="https://drive.google.com/drive/folders/1Pl4br6scFst2gQm_fKHNAGWN1H8UqUAZ" target=_blank rel=noopener>Lire les trois numéros</a></div></div></article><article class="item noimg"><div><h3>Galerie vidéo</h3><div class="ctx">Projets réalisés avec les élèves, 2024 à 2026</div><p>Les projets de classe en images.</p><div class=links><a href="https://drive.google.com/drive/folders/1Z9s5day6RUJM7Ac9AH94-HwDzJxuCZe5" target=_blank rel=noopener>Voir la galerie</a></div></div></article></div></div></div></section>
+<section class="voices" id="avis"><div class="wrap">
+<figure><blockquote>« Grâce à votre approche, des matières parfois jugées lourdes deviennent amusantes et à la portée de tous. »</blockquote><cite>Un parent d'élève de 6e, Lycée Louis Pasteur de Gammarth</cite></figure>
+<div class="nums"><div><b>49</b><span>élèves et parents ont répondu à mon questionnaire de fin d'année</span></div>
+<div><b>15 sur 17</b><span>parents donnent 10/10 à mon enseignement</span></div>
+<a class="cta" href="../avis/">Lire leurs avis</a></div>
+</div></section>
 </main>
-<footer class="foot wrap">Grégory Cron · professeur d'histoire-géographie, EMC, HGGSP et SES<br>Lycée français Victor Hugo de Sofia · auparavant Lycée Louis Pasteur de Gammarth (Tunis)</footer>
+<footer class="foot"><div class="wrap"><span>Grégory Cron, professeur d'histoire-géographie, d'EMC, d'HGGSP et de SES</span><a href="mailto:laclassedegreg@gmail.com">laclassedegreg@gmail.com</a></div></footer>
 </body></html>

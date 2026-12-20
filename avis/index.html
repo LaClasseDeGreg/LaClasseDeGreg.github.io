@@ -1,78 +1,154 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Avis des élèves et des parents · La Classe de Greg</title><meta name="description" content="Résultats du questionnaire de fin d&#x27;année 2025-2026 sur l&#x27;enseignement de Grégory Cron.">
-<style>
-:root{--bg:#f6f3ec;--ink:#14213d;--soft:#4a5570;--line:#e3dccd;--gold:#b8901f;--gold2:#e9c46a;--card:#fff;}
+<title>Avis des élèves et des parents · Grégory Cron</title><meta name="description" content="Résultats du questionnaire de fin d&#x27;année 2025-2026 sur l&#x27;enseignement de Grégory Cron.">
+<meta property="og:title" content="Avis des élèves et des parents · Grégory Cron"><meta property="og:description" content="Résultats du questionnaire de fin d&#x27;année 2025-2026 sur l&#x27;enseignement de Grégory Cron."><meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"><style>
+:root{--ink:#102a33;--lagoon:#1f7a7a;--paper:#f3f5f2;--white:#fff;--route:#c2412d;--muted:#56676c;--line:#d6dedc;
+--serif:'Spectral',Georgia,serif;--sans:'Source Sans 3','Segoe UI',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.top{background:var(--ink);color:#fff}
-.top .bar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;max-width:1080px;margin:0 auto;font-size:.85rem}
-.top .brand{font-weight:800;letter-spacing:.04em;text-decoration:none}
-.top .brand span{color:var(--gold2)}
-.top nav a{color:#cfd6e6;text-decoration:none;margin-left:18px;font-weight:600}
-.top nav a:hover{color:var(--gold2)}
-.hero{background:linear-gradient(160deg,#14213d 0%,#1f3461 60%,#2b4479 100%);color:#fff;padding:54px 0 64px}
-.hero .kicker{color:var(--gold2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
-.hero h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.15;margin:10px 0 12px;font-weight:800}
-.hero p{max-width:720px;color:#d7deee;font-size:1.05rem}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:-38px;position:relative}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 8px 24px rgba(20,33,61,.08)}
-.stat b{display:block;font-size:1.9rem;color:var(--ink);line-height:1.1}
-.stat span{font-size:.85rem;color:var(--soft)}
-h2.sec{font-size:1.5rem;margin:56px 0 6px;scroll-margin-top:20px}
-p.lead{color:var(--soft);max-width:760px;margin-bottom:20px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:22px}
-.tile{position:relative;display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 50px;overflow:hidden;transition:transform .18s,box-shadow .18s,border-color .18s;min-height:178px}
-.tile:hover,.tile:focus-visible{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,33,61,.12);border-color:var(--gold);outline:none}
-.tile .n{font-size:.72rem;font-weight:800;letter-spacing:.12em;color:var(--gold)}
-.tile h3{font-size:1.25rem;margin:6px 0 8px}
-.tile p{color:var(--soft);font-size:.92rem}
-.tile .go{position:absolute;right:20px;bottom:16px;font-weight:800;color:var(--gold);font-size:.85rem}
-.tile.dark{background:var(--ink);border-color:var(--ink);color:#fff}
-.tile.dark p{color:#cdd5e6}.tile.dark .n,.tile.dark .go{color:var(--gold2)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column}
-.card .tag{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
-.card h4{font-size:1.08rem;margin:6px 0 6px}
-.card p{color:var(--soft);font-size:.9rem;flex:1}
-.links{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
-.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:999px;background:var(--ink);color:#fff}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
-.btn:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
-.foot{margin-top:70px;padding:30px 0 40px;border-top:1px solid var(--line);color:var(--soft);font-size:.85rem;text-align:center}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{font-family:var(--sans);font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--white)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--lagoon);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--route);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;letter-spacing:-.01em}
+/* header */
+.site{position:sticky;top:0;z-index:10;background:rgba(16,42,51,.97);color:#fff;backdrop-filter:blur(6px)}
+.site .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:20px}
+.site .me{font-family:var(--serif);font-size:1.15rem;color:#fff;text-decoration:none;white-space:nowrap}
+.site nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.site nav a{color:#c5d3d3;text-decoration:none;font-size:.95rem;white-space:nowrap}
+.site nav a:hover,.site nav a[aria-current]{color:#fff}
+/* hero */
+.hero{background:var(--ink);color:#fff;padding:84px 0 72px}
+.hero h1{font-size:clamp(3.2rem,9vw,7rem);font-weight:400;letter-spacing:-.025em}
+.hero .role{font-size:clamp(1.1rem,2vw,1.35rem);color:#d9e4e3;max-width:40ch;margin-top:18px;line-height:1.45}
+.route{margin-top:64px}
+.route p{color:#9fb5b5;font-size:.95rem;margin-bottom:22px}
+.route ol{list-style:none;display:grid;grid-template-columns:repeat(8,1fr);position:relative}
+.route ol::before{content:"";position:absolute;left:6px;right:6px;top:6px;height:2px;background:linear-gradient(90deg,var(--route) 0 100%);opacity:.9}
+.route li{position:relative;padding-top:26px;padding-right:10px}
+.route li::before{content:"";position:absolute;top:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid var(--route)}
+.route li.now::before{background:var(--route);box-shadow:0 0 0 6px rgba(194,65,45,.25)}
+.route b{display:block;font-family:var(--serif);font-weight:500;font-size:1.12rem;line-height:1.2}
+.route span{font-size:.85rem;color:#9fb5b5}
+.route li.now span{color:#f0b3a8}
+/* figures */
+.figs{background:var(--paper);border-bottom:1px solid var(--line)}
+.figs .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.fig{padding:30px 26px 30px 0;border-right:1px solid var(--line);margin-right:26px}
+.fig:last-child{border-right:0;margin-right:0}
+.fig b{display:block;font-family:var(--serif);font-weight:500;font-size:2.3rem;line-height:1}
+.fig span{display:block;margin-top:8px;color:var(--muted);font-size:.95rem;line-height:1.4}
+/* sections */
+.sec{padding:96px 0 0;scroll-margin-top:60px}
+.sec .wrap{display:grid;grid-template-columns:300px 1fr;gap:56px}
+.sec h2{font-size:clamp(1.9rem,3.2vw,2.5rem)}
+.sec .intro{color:var(--muted);margin-top:16px;max-width:34ch}
+.side{position:sticky;top:96px;align-self:start}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 18px}
+.shot{text-decoration:none;color:var(--ink)}
+.shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px;transition:transform .2s,box-shadow .2s}
+.shot:hover img{transform:translateY(-3px);box-shadow:0 12px 26px rgba(16,42,51,.16)}
+.shot strong{display:block;font-family:var(--serif);font-weight:500;font-size:1.1rem;margin-top:12px;line-height:1.25}
+.shot small{color:var(--muted);font-size:.9rem}
+.more{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px 28px}
+.cta{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:4px}
+.cta:hover{background:var(--lagoon);color:#fff}
+.more a:not(.cta){align-self:center}
+.items{border-bottom:1px solid var(--line)}
+.item{border-top:1px solid var(--line);padding:26px 0;display:grid;grid-template-columns:1fr 220px;gap:28px;align-items:start}
+.item.noimg{grid-template-columns:1fr}
+.item h3{font-size:1.4rem}
+.item .ctx{color:var(--muted);font-size:.93rem;margin-top:4px}
+.item p{margin-top:10px;max-width:62ch}
+.item .links{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:600;font-size:.98rem}
+.item img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px}
+/* voices band */
+.voices{margin-top:110px;background:var(--ink);color:#fff;padding:90px 0}
+.voices .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:64px;align-items:center}
+.voices blockquote{font-family:var(--serif);font-size:clamp(1.5rem,2.8vw,2.15rem);line-height:1.3;font-weight:400}
+.voices cite{display:block;margin-top:20px;font-style:normal;color:#9fb5b5}
+.voices .nums{display:grid;gap:26px}
+.voices .nums b{font-family:var(--serif);font-weight:500;font-size:3rem;line-height:1;display:block}
+.voices .nums span{color:#c5d3d3}
+.voices .cta{background:#fff;color:var(--ink);margin-top:8px;justify-self:start}
+.voices .cta:hover{background:var(--route);color:#fff}
+.foot{padding:48px 0 56px;color:var(--muted);font-size:.95rem}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-top:28px}
+/* sub-page hero */
+.phero{background:var(--ink);color:#fff;padding:70px 0 60px}
+.phero h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:400}
+.phero p{color:#d9e4e3;max-width:58ch;margin-top:16px;font-size:1.1rem}
+/* games page */
+.lvl{padding:64px 0 0;scroll-margin-top:60px}
+.lvl h2{font-size:1.9rem}
+.lvl h2 span{color:var(--muted);font-size:1.15rem;font-family:var(--sans);font-weight:400;margin-left:10px}
+.glist{margin-top:18px;border-bottom:1px solid var(--line)}
+.game{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;border-top:1px solid var(--line);padding:20px 0;text-decoration:none;color:var(--ink)}
+.game h3{font-size:1.3rem}
+.game p{color:var(--muted);margin-top:4px;max-width:64ch}
+.game .k{font-size:.9rem;color:var(--lagoon);font-weight:600}
+.game .play{font-weight:700;color:#fff;background:var(--ink);padding:10px 18px;border-radius:4px;white-space:nowrap}
+.game:hover .play{background:var(--lagoon)}
+.jump{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-weight:600}
+/* avis page */
+.kfig{display:grid;grid-template-columns:repeat(4,1fr);margin-top:0}
+.dist{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:24px}
+.dcard{padding:26px 24px 26px 0;border-right:1px solid var(--line);margin-right:24px}
+.dcard:last-child{border-right:0;margin-right:0}
+.dcard .who{color:var(--lagoon);font-weight:700;font-size:.95rem}
+.dcard h3{font-size:1.15rem;margin:4px 0 12px;min-height:2.6em}
+.dcard .big{font-family:var(--serif);font-size:3rem;line-height:1}
+.dcard .big small{font-size:1.1rem;color:var(--muted)}
+.dcard p{color:var(--muted);font-size:.92rem;margin:8px 0 12px}
+.drow{display:grid;grid-template-columns:48px 1fr 26px;gap:8px;align-items:center;font-size:.85rem;padding:3px 0}
+.drow b{text-align:right}
+.track{height:6px;background:#e4eaea;border-radius:9px;overflow:hidden}.fill{height:100%;background:var(--lagoon)}
+.quotes{columns:2 380px;column-gap:48px;margin-top:28px}
+.q{break-inside:avoid;margin:0 0 34px;padding-left:20px;border-left:2px solid var(--route)}
+.q blockquote{font-family:var(--serif);font-size:1.22rem;line-height:1.45}
+.q figcaption{margin-top:8px;color:var(--muted);font-size:.93rem}
+.block{padding:76px 0 0}
+.block h2{font-size:clamp(1.8rem,3vw,2.3rem)}
+.block .intro{color:var(--muted);margin-top:10px;max-width:70ch}
+@media (max-width:960px){
+ .route ol{grid-template-columns:1fr;gap:18px}
+ .route ol::before{left:6px;right:auto;top:6px;bottom:6px;width:2px;height:auto}
+ .route li{padding:0 0 0 34px}
+ .figs .wrap,.kfig,.dist{grid-template-columns:1fr 1fr}
+ .fig:nth-child(2n),.dcard:nth-child(2n){border-right:0;margin-right:0}
+ .sec .wrap,.voices .wrap{grid-template-columns:1fr;gap:28px}
+ .side{position:static}
+ .sec .intro{max-width:60ch}
+ .shots{grid-template-columns:1fr 1fr}
+ .item{grid-template-columns:1fr}
+ .item img{max-width:420px}
+}
+@media (max-width:560px){
+ .wrap{padding:0 20px}
+ .shots{grid-template-columns:1fr}
+ .figs .wrap,.kfig,.dist{grid-template-columns:1fr}
+ .fig,.dcard{border-right:0;margin-right:0;border-bottom:1px solid var(--line)}
+ .game{grid-template-columns:1fr}
+ .site nav{gap:16px}
+}
 </style></head><body>
-<header class="top"><div class="bar"><a class="brand" href="../portfolio/">La Classe de <span>Greg</span></a><nav><a href="../portfolio/">Portfolio</a><a href="../jeux/">Jeux</a><a href="../avis/" aria-current=page>Avis</a></nav></div></header>
-<style>
-.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px;margin-top:20px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
-.panel h3{margin-bottom:4px}.panel small{color:var(--soft)}
-.row{display:grid;grid-template-columns:1fr 110px 44px;gap:10px;align-items:center;font-size:.86rem;padding:6px 0;border-bottom:1px dashed var(--line)}
-.row:last-child{border:0}.track{height:8px;background:#efe9dc;border-radius:99px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#b8901f,#e9c46a)}
-.row b{text-align:right}
-.dist{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}.dcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}.dcard .tag{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}.dcard h4{font-size:1rem;margin:4px 0 6px;min-height:2.6em}.dcard .big{font-size:2.4rem;font-weight:800;line-height:1}.dcard .big small{font-size:1rem;color:var(--soft);font-weight:600}.dcard p{color:var(--soft);font-size:.85rem;margin:6px 0 10px}.drow{display:grid;grid-template-columns:44px 1fr 26px;gap:8px;align-items:center;font-size:.8rem;padding:3px 0}.drow b{text-align:right}
-.quotes{columns:3 300px;column-gap:16px;margin-top:20px}
-.q{break-inside:avoid;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:16px 18px;margin:0 0 16px}
-.q blockquote{font-size:.98rem}.q figcaption{margin-top:8px;font-size:.8rem;color:var(--soft);font-weight:700}
-.axes{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:18px}
-.axes li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}.axes li span{display:block;color:var(--soft);font-size:.8rem;margin-top:4px}
-@media(max-width:520px){.duo{grid-template-columns:1fr}.row{grid-template-columns:1fr 70px 30px}}
-</style><section class="hero"><div class="wrap"><div class="kicker">Questionnaire de fin d'année · juin 2026</div>
-<h1>Ce qu'en disent<br>les élèves et les parents</h1>
-<p>À la fin de l'année 2025-2026 au Lycée Louis Pasteur de Gammarth (Tunis), j'ai proposé un questionnaire anonyme sur mon enseignement aux élèves de 6e, 3e et 1re et à leurs familles. Voici leurs notes et leurs mots.</p></div></section>
-<main class="wrap">
-<div class="stats">
-<div class="stat"><b>49</b><span>réponses, 32 élèves et 17 parents</span></div>
-<div class="stat"><b>9,9/10</b><span>note globale donnée par les parents</span></div>
-<div class="stat"><b>9,5/10</b><span>note globale donnée par les élèves</span></div>
-<div class="stat"><b>9,8/10</b><span>les élèves recommanderaient cette façon d'enseigner</span></div>
-</div>
-<h2 class="sec">La note globale</h2><p class="lead">Note sur 10 donnée à mon enseignement, et note de recommandation à d'autres élèves ou familles. Pour chacune des 24 affirmations du questionnaire, la réponse la plus donnée est « tout à fait d'accord ».</p>
-<div class="dist"><div class="dcard"><div class="tag">Parents</div><h4>Note globale</h4><div class="big">9,9<small>/10</small></div><p>15 sur 17 donnent 10/10</p><div class="drow"><span>10/10</span><div class="track"><div class="fill" style="width:88%"></div></div><b>15</b></div><div class="drow"><span>9/10</span><div class="track"><div class="fill" style="width:12%"></div></div><b>2</b></div></div><div class="dcard"><div class="tag">Parents</div><h4>Recommanderaient à d&#x27;autres familles</h4><div class="big">9,9<small>/10</small></div><p>15 sur 17 donnent 10/10</p><div class="drow"><span>10/10</span><div class="track"><div class="fill" style="width:88%"></div></div><b>15</b></div><div class="drow"><span>9/10</span><div class="track"><div class="fill" style="width:12%"></div></div><b>2</b></div></div><div class="dcard"><div class="tag">Élèves</div><h4>Note globale</h4><div class="big">9,5<small>/10</small></div><p>23 sur 32 donnent 10/10</p><div class="drow"><span>10/10</span><div class="track"><div class="fill" style="width:72%"></div></div><b>23</b></div><div class="drow"><span>9/10</span><div class="track"><div class="fill" style="width:9%"></div></div><b>3</b></div><div class="drow"><span>8/10</span><div class="track"><div class="fill" style="width:16%"></div></div><b>5</b></div><div class="drow"><span>7/10</span><div class="track"><div class="fill" style="width:3%"></div></div><b>1</b></div></div><div class="dcard"><div class="tag">Élèves</div><h4>Recommanderaient à d&#x27;autres élèves</h4><div class="big">9,8<small>/10</small></div><p>25 sur 31 donnent 10/10</p><div class="drow"><span>10/10</span><div class="track"><div class="fill" style="width:81%"></div></div><b>25</b></div><div class="drow"><span>9/10</span><div class="track"><div class="fill" style="width:16%"></div></div><b>5</b></div><div class="drow"><span>8/10</span><div class="track"><div class="fill" style="width:3%"></div></div><b>1</b></div></div></div>
-<h2 class="sec">Leurs mots</h2><p class="lead">Extraits de réponses libres, anonymisés.</p><div class="quotes"><figure class="q"><blockquote>« La grande diversité des supports proposés (quiz, vidéos, écrits, exposés) est un réel point fort. […] La mise en place des parcours de révision est un atout majeur. »</blockquote><figcaption>Parent d&#x27;élève de 6e</figcaption></figure><figure class="q"><blockquote>« Il n&#x27;y a jamais une réponse « fausse » avec lui. Le site qu&#x27;il nous a fait pour réviser le brevet m&#x27;a beaucoup aidé. »</blockquote><figcaption>Élève de 3e</figcaption></figure><figure class="q"><blockquote>« Grâce à votre approche, des matières parfois jugées lourdes deviennent amusantes et à la portée de tous. »</blockquote><figcaption>Parent d&#x27;élève de 6e</figcaption></figure><figure class="q"><blockquote>« Il nous enseigne l&#x27;histoire en la racontant vraiment comme une histoire. »</blockquote><figcaption>Élève de 3e</figcaption></figure><figure class="q"><blockquote>« Vous avez su lui donner confiance en lui, l&#x27;encourager et le valoriser tout au long de l&#x27;année. »</blockquote><figcaption>Parent d&#x27;élève de 6e</figcaption></figure><figure class="q"><blockquote>« Je ne ressens pas de barrière entre le professeur et les élèves, ce qui me permet de participer sans peur de me tromper. »</blockquote><figcaption>Élève de 3e</figcaption></figure><figure class="q"><blockquote>« Votre engagement, votre bienveillance et votre dévouement dépassent largement le simple cadre de l&#x27;enseignement. »</blockquote><figcaption>Parent d&#x27;élève de 3e</figcaption></figure><figure class="q"><blockquote>« Aujourd&#x27;hui, je n&#x27;oublie plus les dates, les notions et les faits historiques. Même des notions vues en début d&#x27;année, je les connais encore. »</blockquote><figcaption>Élève de 3e</figcaption></figure><figure class="q"><blockquote>« Une matière qu&#x27;on peut parfois trouver ennuyeuse est devenue un moment qu&#x27;on attend avec impatience dans la semaine. »</blockquote><figcaption>Élève de 6e</figcaption></figure></div>
-
+<header class="site"><div class="wrap"><a class="me" href="../portfolio/">Grégory Cron</a><nav aria-label="Sections"><a href="../jeux/">Jeux</a><a href="../portfolio/#enquetes">Enquêtes</a><a href="../portfolio/#projets">Projets</a><a href="../portfolio/#publications">Publications</a><a href="../avis/" aria-current=page>Avis</a></nav></div></header>
+<main><section class="phero"><div class="wrap"><h1>Ce qu'en disent les élèves et les parents</h1>
+<p>En juin 2026, au Lycée Louis Pasteur de Gammarth, j'ai proposé un questionnaire anonyme sur mon enseignement aux élèves de 6e, de 3e et de 1re et à leurs familles. 49 personnes ont répondu.</p></div></section>
+<div class="figs"><div class="wrap">
+<div class="fig"><b>49</b><span>réponses, 32 élèves et 17 parents</span></div>
+<div class="fig"><b>9,9/10</b><span>note globale donnée par les parents</span></div>
+<div class="fig"><b>9,5/10</b><span>note globale donnée par les élèves</span></div>
+<div class="fig"><b>9,8/10</b><span>les élèves recommanderaient cette façon d'enseigner</span></div>
+</div></div>
+<section class="block"><div class="wrap"><h2>La note globale</h2><p class="intro">Note sur 10 donnée à mon enseignement et note de recommandation. Pour chacune des 24 affirmations du questionnaire, la réponse la plus donnée est « tout à fait d'accord ».</p>
+<div class="dist"><div class="dcard"><div class="who">Parents</div><h3>Note globale</h3><div class="big">9,9<small>/10</small></div><p>15 sur 17 donnent 10/10</p><div class="drow"><span>10/10</span><div class="track"><div class="fill" style="width:88%"></div></div><b>15</b></div><div class="drow"><span>9/10</span><div class="track"><div class="fill" style="width:12%"></div></div><b>2</b></div></div><div class="dcard"><div class="who">Parents</div><h3>Recommanderaient à d&#x27;autres familles</h3><div class="big">9,9<small>/10</small></div><p>15 sur 17 donnent 10/10</p><div class="drow"><span>10/10</span><div class="track"><div class="fill" style="width:88%"></div></div><b>15</b></div><div class="drow"><span>9/10</span><div class="track"><div class="fill" style="width:12%"></div></div><b>2</b></div></div><div class="dcard"><div class="who">Élèves</div><h3>Note globale</h3><div class="big">9,5<small>/10</small></div><p>23 sur 32 donnent 10/10</p><div class="drow"><span>10/10</span><div class="track"><div class="fill" style="width:72%"></div></div><b>23</b></div><div class="drow"><span>9/10</span><div class="track"><div class="fill" style="width:9%"></div></div><b>3</b></div><div class="drow"><span>8/10</span><div class="track"><div class="fill" style="width:16%"></div></div><b>5</b></div><div class="drow"><span>7/10</span><div class="track"><div class="fill" style="width:3%"></div></div><b>1</b></div></div><div class="dcard"><div class="who">Élèves</div><h3>Recommanderaient à d&#x27;autres élèves</h3><div class="big">9,8<small>/10</small></div><p>25 sur 31 donnent 10/10</p><div class="drow"><span>10/10</span><div class="track"><div class="fill" style="width:81%"></div></div><b>25</b></div><div class="drow"><span>9/10</span><div class="track"><div class="fill" style="width:16%"></div></div><b>5</b></div><div class="drow"><span>8/10</span><div class="track"><div class="fill" style="width:3%"></div></div><b>1</b></div></div></div></div></section>
+<section class="block"><div class="wrap"><h2>Leurs mots</h2><p class="intro">Extraits des réponses libres, anonymisés.</p><div class="quotes"><figure class="q"><blockquote>« La grande diversité des supports proposés (quiz, vidéos, écrits, exposés) est un réel point fort. […] La mise en place des parcours de révision est un atout majeur. »</blockquote><figcaption>Parent d&#x27;élève de 6e</figcaption></figure><figure class="q"><blockquote>« Il n&#x27;y a jamais une réponse « fausse » avec lui. Le site qu&#x27;il nous a fait pour réviser le brevet m&#x27;a beaucoup aidé. »</blockquote><figcaption>Élève de 3e</figcaption></figure><figure class="q"><blockquote>« Grâce à votre approche, des matières parfois jugées lourdes deviennent amusantes et à la portée de tous. »</blockquote><figcaption>Parent d&#x27;élève de 6e</figcaption></figure><figure class="q"><blockquote>« Il nous enseigne l&#x27;histoire en la racontant vraiment comme une histoire. »</blockquote><figcaption>Élève de 3e</figcaption></figure><figure class="q"><blockquote>« Vous avez su lui donner confiance en lui, l&#x27;encourager et le valoriser tout au long de l&#x27;année. »</blockquote><figcaption>Parent d&#x27;élève de 6e</figcaption></figure><figure class="q"><blockquote>« Je ne ressens pas de barrière entre le professeur et les élèves, ce qui me permet de participer sans peur de me tromper. »</blockquote><figcaption>Élève de 3e</figcaption></figure><figure class="q"><blockquote>« Votre engagement, votre bienveillance et votre dévouement dépassent largement le simple cadre de l&#x27;enseignement. »</blockquote><figcaption>Parent d&#x27;élève de 3e</figcaption></figure><figure class="q"><blockquote>« Aujourd&#x27;hui, je n&#x27;oublie plus les dates, les notions et les faits historiques. Même des notions vues en début d&#x27;année, je les connais encore. »</blockquote><figcaption>Élève de 3e</figcaption></figure><figure class="q"><blockquote>« Une matière qu&#x27;on peut parfois trouver ennuyeuse est devenue un moment qu&#x27;on attend avec impatience dans la semaine. »</blockquote><figcaption>Élève de 6e</figcaption></figure></div></div></section>
 </main>
-<footer class="foot wrap">Grégory Cron · professeur d'histoire-géographie, EMC, HGGSP et SES<br>Lycée français Victor Hugo de Sofia · auparavant Lycée Louis Pasteur de Gammarth (Tunis)</footer>
+<footer class="foot"><div class="wrap"><span>Grégory Cron, professeur d'histoire-géographie, d'EMC, d'HGGSP et de SES</span><a href="mailto:laclassedegreg@gmail.com">laclassedegreg@gmail.com</a></div></footer>
 </body></html>

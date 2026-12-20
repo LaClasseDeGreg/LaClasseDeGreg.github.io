@@ -1,53 +1,145 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jeux pédagogiques · La Classe de Greg</title><meta name="description" content="23 jeux et parcours pédagogiques de Grégory Cron, du collège au lycée.">
-<style>
-:root{--bg:#f6f3ec;--ink:#14213d;--soft:#4a5570;--line:#e3dccd;--gold:#b8901f;--gold2:#e9c46a;--card:#fff;}
+<title>Jeux et parcours · Grégory Cron</title><meta name="description" content="23 jeux et parcours pédagogiques de Grégory Cron, de la 6e à la 1re.">
+<meta property="og:title" content="Jeux et parcours · Grégory Cron"><meta property="og:description" content="23 jeux et parcours pédagogiques de Grégory Cron, de la 6e à la 1re."><meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"><style>
+:root{--ink:#102a33;--lagoon:#1f7a7a;--paper:#f3f5f2;--white:#fff;--route:#c2412d;--muted:#56676c;--line:#d6dedc;
+--serif:'Spectral',Georgia,serif;--sans:'Source Sans 3','Segoe UI',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.top{background:var(--ink);color:#fff}
-.top .bar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;max-width:1080px;margin:0 auto;font-size:.85rem}
-.top .brand{font-weight:800;letter-spacing:.04em;text-decoration:none}
-.top .brand span{color:var(--gold2)}
-.top nav a{color:#cfd6e6;text-decoration:none;margin-left:18px;font-weight:600}
-.top nav a:hover{color:var(--gold2)}
-.hero{background:linear-gradient(160deg,#14213d 0%,#1f3461 60%,#2b4479 100%);color:#fff;padding:54px 0 64px}
-.hero .kicker{color:var(--gold2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
-.hero h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.15;margin:10px 0 12px;font-weight:800}
-.hero p{max-width:720px;color:#d7deee;font-size:1.05rem}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:-38px;position:relative}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 8px 24px rgba(20,33,61,.08)}
-.stat b{display:block;font-size:1.9rem;color:var(--ink);line-height:1.1}
-.stat span{font-size:.85rem;color:var(--soft)}
-h2.sec{font-size:1.5rem;margin:56px 0 6px;scroll-margin-top:20px}
-p.lead{color:var(--soft);max-width:760px;margin-bottom:20px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:22px}
-.tile{position:relative;display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 50px;overflow:hidden;transition:transform .18s,box-shadow .18s,border-color .18s;min-height:178px}
-.tile:hover,.tile:focus-visible{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,33,61,.12);border-color:var(--gold);outline:none}
-.tile .n{font-size:.72rem;font-weight:800;letter-spacing:.12em;color:var(--gold)}
-.tile h3{font-size:1.25rem;margin:6px 0 8px}
-.tile p{color:var(--soft);font-size:.92rem}
-.tile .go{position:absolute;right:20px;bottom:16px;font-weight:800;color:var(--gold);font-size:.85rem}
-.tile.dark{background:var(--ink);border-color:var(--ink);color:#fff}
-.tile.dark p{color:#cdd5e6}.tile.dark .n,.tile.dark .go{color:var(--gold2)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column}
-.card .tag{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
-.card h4{font-size:1.08rem;margin:6px 0 6px}
-.card p{color:var(--soft);font-size:.9rem;flex:1}
-.links{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
-.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:999px;background:var(--ink);color:#fff}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
-.btn:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
-.foot{margin-top:70px;padding:30px 0 40px;border-top:1px solid var(--line);color:var(--soft);font-size:.85rem;text-align:center}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{font-family:var(--sans);font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--white)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--lagoon);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--route);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;letter-spacing:-.01em}
+/* header */
+.site{position:sticky;top:0;z-index:10;background:rgba(16,42,51,.97);color:#fff;backdrop-filter:blur(6px)}
+.site .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:20px}
+.site .me{font-family:var(--serif);font-size:1.15rem;color:#fff;text-decoration:none;white-space:nowrap}
+.site nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.site nav a{color:#c5d3d3;text-decoration:none;font-size:.95rem;white-space:nowrap}
+.site nav a:hover,.site nav a[aria-current]{color:#fff}
+/* hero */
+.hero{background:var(--ink);color:#fff;padding:84px 0 72px}
+.hero h1{font-size:clamp(3.2rem,9vw,7rem);font-weight:400;letter-spacing:-.025em}
+.hero .role{font-size:clamp(1.1rem,2vw,1.35rem);color:#d9e4e3;max-width:40ch;margin-top:18px;line-height:1.45}
+.route{margin-top:64px}
+.route p{color:#9fb5b5;font-size:.95rem;margin-bottom:22px}
+.route ol{list-style:none;display:grid;grid-template-columns:repeat(8,1fr);position:relative}
+.route ol::before{content:"";position:absolute;left:6px;right:6px;top:6px;height:2px;background:linear-gradient(90deg,var(--route) 0 100%);opacity:.9}
+.route li{position:relative;padding-top:26px;padding-right:10px}
+.route li::before{content:"";position:absolute;top:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid var(--route)}
+.route li.now::before{background:var(--route);box-shadow:0 0 0 6px rgba(194,65,45,.25)}
+.route b{display:block;font-family:var(--serif);font-weight:500;font-size:1.12rem;line-height:1.2}
+.route span{font-size:.85rem;color:#9fb5b5}
+.route li.now span{color:#f0b3a8}
+/* figures */
+.figs{background:var(--paper);border-bottom:1px solid var(--line)}
+.figs .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.fig{padding:30px 26px 30px 0;border-right:1px solid var(--line);margin-right:26px}
+.fig:last-child{border-right:0;margin-right:0}
+.fig b{display:block;font-family:var(--serif);font-weight:500;font-size:2.3rem;line-height:1}
+.fig span{display:block;margin-top:8px;color:var(--muted);font-size:.95rem;line-height:1.4}
+/* sections */
+.sec{padding:96px 0 0;scroll-margin-top:60px}
+.sec .wrap{display:grid;grid-template-columns:300px 1fr;gap:56px}
+.sec h2{font-size:clamp(1.9rem,3.2vw,2.5rem)}
+.sec .intro{color:var(--muted);margin-top:16px;max-width:34ch}
+.side{position:sticky;top:96px;align-self:start}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 18px}
+.shot{text-decoration:none;color:var(--ink)}
+.shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px;transition:transform .2s,box-shadow .2s}
+.shot:hover img{transform:translateY(-3px);box-shadow:0 12px 26px rgba(16,42,51,.16)}
+.shot strong{display:block;font-family:var(--serif);font-weight:500;font-size:1.1rem;margin-top:12px;line-height:1.25}
+.shot small{color:var(--muted);font-size:.9rem}
+.more{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px 28px}
+.cta{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:4px}
+.cta:hover{background:var(--lagoon);color:#fff}
+.more a:not(.cta){align-self:center}
+.items{border-bottom:1px solid var(--line)}
+.item{border-top:1px solid var(--line);padding:26px 0;display:grid;grid-template-columns:1fr 220px;gap:28px;align-items:start}
+.item.noimg{grid-template-columns:1fr}
+.item h3{font-size:1.4rem}
+.item .ctx{color:var(--muted);font-size:.93rem;margin-top:4px}
+.item p{margin-top:10px;max-width:62ch}
+.item .links{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:600;font-size:.98rem}
+.item img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px}
+/* voices band */
+.voices{margin-top:110px;background:var(--ink);color:#fff;padding:90px 0}
+.voices .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:64px;align-items:center}
+.voices blockquote{font-family:var(--serif);font-size:clamp(1.5rem,2.8vw,2.15rem);line-height:1.3;font-weight:400}
+.voices cite{display:block;margin-top:20px;font-style:normal;color:#9fb5b5}
+.voices .nums{display:grid;gap:26px}
+.voices .nums b{font-family:var(--serif);font-weight:500;font-size:3rem;line-height:1;display:block}
+.voices .nums span{color:#c5d3d3}
+.voices .cta{background:#fff;color:var(--ink);margin-top:8px;justify-self:start}
+.voices .cta:hover{background:var(--route);color:#fff}
+.foot{padding:48px 0 56px;color:var(--muted);font-size:.95rem}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-top:28px}
+/* sub-page hero */
+.phero{background:var(--ink);color:#fff;padding:70px 0 60px}
+.phero h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:400}
+.phero p{color:#d9e4e3;max-width:58ch;margin-top:16px;font-size:1.1rem}
+/* games page */
+.lvl{padding:64px 0 0;scroll-margin-top:60px}
+.lvl h2{font-size:1.9rem}
+.lvl h2 span{color:var(--muted);font-size:1.15rem;font-family:var(--sans);font-weight:400;margin-left:10px}
+.glist{margin-top:18px;border-bottom:1px solid var(--line)}
+.game{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;border-top:1px solid var(--line);padding:20px 0;text-decoration:none;color:var(--ink)}
+.game h3{font-size:1.3rem}
+.game p{color:var(--muted);margin-top:4px;max-width:64ch}
+.game .k{font-size:.9rem;color:var(--lagoon);font-weight:600}
+.game .play{font-weight:700;color:#fff;background:var(--ink);padding:10px 18px;border-radius:4px;white-space:nowrap}
+.game:hover .play{background:var(--lagoon)}
+.jump{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-weight:600}
+/* avis page */
+.kfig{display:grid;grid-template-columns:repeat(4,1fr);margin-top:0}
+.dist{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:24px}
+.dcard{padding:26px 24px 26px 0;border-right:1px solid var(--line);margin-right:24px}
+.dcard:last-child{border-right:0;margin-right:0}
+.dcard .who{color:var(--lagoon);font-weight:700;font-size:.95rem}
+.dcard h3{font-size:1.15rem;margin:4px 0 12px;min-height:2.6em}
+.dcard .big{font-family:var(--serif);font-size:3rem;line-height:1}
+.dcard .big small{font-size:1.1rem;color:var(--muted)}
+.dcard p{color:var(--muted);font-size:.92rem;margin:8px 0 12px}
+.drow{display:grid;grid-template-columns:48px 1fr 26px;gap:8px;align-items:center;font-size:.85rem;padding:3px 0}
+.drow b{text-align:right}
+.track{height:6px;background:#e4eaea;border-radius:9px;overflow:hidden}.fill{height:100%;background:var(--lagoon)}
+.quotes{columns:2 380px;column-gap:48px;margin-top:28px}
+.q{break-inside:avoid;margin:0 0 34px;padding-left:20px;border-left:2px solid var(--route)}
+.q blockquote{font-family:var(--serif);font-size:1.22rem;line-height:1.45}
+.q figcaption{margin-top:8px;color:var(--muted);font-size:.93rem}
+.block{padding:76px 0 0}
+.block h2{font-size:clamp(1.8rem,3vw,2.3rem)}
+.block .intro{color:var(--muted);margin-top:10px;max-width:70ch}
+@media (max-width:960px){
+ .route ol{grid-template-columns:1fr;gap:18px}
+ .route ol::before{left:6px;right:auto;top:6px;bottom:6px;width:2px;height:auto}
+ .route li{padding:0 0 0 34px}
+ .figs .wrap,.kfig,.dist{grid-template-columns:1fr 1fr}
+ .fig:nth-child(2n),.dcard:nth-child(2n){border-right:0;margin-right:0}
+ .sec .wrap,.voices .wrap{grid-template-columns:1fr;gap:28px}
+ .side{position:static}
+ .sec .intro{max-width:60ch}
+ .shots{grid-template-columns:1fr 1fr}
+ .item{grid-template-columns:1fr}
+ .item img{max-width:420px}
+}
+@media (max-width:560px){
+ .wrap{padding:0 20px}
+ .shots{grid-template-columns:1fr}
+ .figs .wrap,.kfig,.dist{grid-template-columns:1fr}
+ .fig,.dcard{border-right:0;margin-right:0;border-bottom:1px solid var(--line)}
+ .game{grid-template-columns:1fr}
+ .site nav{gap:16px}
+}
 </style></head><body>
-<header class="top"><div class="bar"><a class="brand" href="../portfolio/">La Classe de <span>Greg</span></a><nav><a href="../portfolio/">Portfolio</a><a href="../jeux/" aria-current=page>Jeux</a><a href="../avis/">Avis</a></nav></div></header>
-<section class="hero"><div class="wrap"><div class="kicker">Jeux et parcours pédagogiques</div>
-<h1>Choisis ton niveau,<br>puis ta mission.</h1>
-<p>23 jeux, enquêtes, escape games et parcours de révision conçus pour réviser, explorer et progresser, en classe ou à la maison.</p></div></section>
-<main class="wrap"><div class="links" style="margin-top:24px"><a class="btn ghost" href="#n0">6e · Histoire</a><a class="btn ghost" href="#n1">4e · Histoire</a><a class="btn ghost" href="#n2">4e · Géographie</a><a class="btn ghost" href="#n3">3e · Histoire</a><a class="btn ghost" href="#n4">2nde · Sciences économiques et sociales</a><a class="btn ghost" href="#n5">1re · Histoire-géographie</a><a class="btn ghost" href="#n6">1re · Spécialité HGGSP</a></div><h2 class="sec" id="n0">6e · Histoire</h2><div class="tiles"><a class="tile" href="../parcours_6eme_monotheisme_juif_v2.html"><div class="n">6e · PARCOURS</div><h3>Les Gardiens du Dialogue</h3><p>Voyage dans le temps au cœur du monothéisme juif. Cinq stations pour devenir Gardien du dialogue.</p><span class="go">Jouer →</span></a></div><h2 class="sec" id="n1">4e · Histoire, le XVIIIe siècle et la Révolution</h2><div class="tiles"><a class="tile" href="../quiz-pirate-guerre-sept-ans.html"><div class="n">4e · QUIZ AVENTURE</div><h3>Le Grand Abordage</h3><p>Vingt escales de l&#x27;Inde au Canada pour comprendre la guerre de Sept Ans (1756-1763).</p><span class="go">Jouer →</span></a><a class="tile" href="../dossier-fleuriau-4e.html"><div class="n">4e · ENQUÊTE</div><h3>Dossier Fleuriau, le musée des preuves</h3><p>Six salles, quatre sceaux et une phrase cachée. Une enquête sur la bourgeoisie marchande et la traite au XVIIIe siècle.</p><span class="go">Jouer →</span></a><a class="tile" href="../escape-revolution/"><div class="n">4e · ESCAPE GAME</div><h3>Les Archives brûlent à l&#x27;aube</h3><p>Sauve les archives de la Révolution française (1789-1799), avec une leçon essentielle et une leçon détaillée.</p><span class="go">Jouer →</span></a><a class="tile" href="../mission-valmy.html"><div class="n">4e · RÉCIT INTERACTIF</div><h3>Mission Valmy</h3><p>Du conscrit au général, la France révolutionnaire face aux conflits (1789-1799).</p><span class="go">Jouer →</span></a><a class="tile" href="../du-bicorne-a-la-couronne.html"><div class="n">4e · PARCOURS</div><h3>Du bicorne à la couronne</h3><p>De Bonaparte à Napoléon Ier, comment un général installe un nouveau régime.</p><span class="go">Jouer →</span></a></div><h2 class="sec" id="n2">4e · Géographie, l&#x27;urbanisation du monde</h2><div class="tiles"><a class="tile" href="../chronopolis-urbanisation/"><div class="n">4e · RÉVISION GAMIFIÉE</div><h3>Chronopolis</h3><p>Un parcours de révision sur l&#x27;urbanisation du monde, avec cours, lecture facile et son.</p><span class="go">Jouer →</span></a><a class="tile" href="../D%C3%A9fi%20M%C3%A9gapoles.html"><div class="n">4e · JEU D&#X27;ÉQUIPE</div><h3>Défi Mégapoles</h3><p>Shanghai et Nairobi en six manches, par équipes ou en solo. Chaque bonne réponse fait grandir ta ville.</p><span class="go">Jouer →</span></a></div><h2 class="sec" id="n3">3e · Histoire, EMC et brevet</h2><div class="tiles"><a class="tile" href="../Operation_LIBRESTAN.html"><div class="n">3e · MISSION</div><h3>Opération Librestan</h3><p>Agent secret en 1962, explore la guerre froide et la décolonisation pour rédiger ton rapport final.</p><span class="go">Jouer →</span></a><a class="tile" href="../Quiz_Decolonisation_3eme.html"><div class="n">3e · QUIZ</div><h3>Quiz Décolonisation</h3><p>Trente questions, six catégories, trois vies et un combo multiplicateur.</p><span class="go">Jouer →</span></a><a class="tile" href="../LaClasseDeGreg_Depute_EU_FINAL.html"><div class="n">3e · SIMULATION</div><h3>Député européen</h3><p>Dix étapes dans la peau d&#x27;un député pour comprendre l&#x27;affirmation du projet européen.</p><span class="go">Jouer →</span></a><a class="tile" href="../dnb/"><div class="n">3e · BREVET</div><h3>Réviser le DNB</h3><p>Quatre applications pour réviser l&#x27;histoire, la géographie, l&#x27;EMC et le développement construit.</p><span class="go">Jouer →</span></a></div><h2 class="sec" id="n4">2nde · Sciences économiques et sociales</h2><div class="tiles"><a class="tile" href="../bienvenue-chez-les-humains.html"><div class="n">2nde · PARCOURS</div><h3>Bienvenue chez les humains</h3><p>Un parcours sur la socialisation, avec cours à télécharger et carnet de bord.</p><span class="go">Jouer →</span></a><a class="tile" href="../sofia-velo.html"><div class="n">2nde · ENQUÊTE</div><h3>Sofia à vélo</h3><p>L&#x27;affaire des vélos fantômes, une enquête menée avec trois casquettes, économiste, sociologue et politiste.</p><span class="go">Jouer →</span></a></div><h2 class="sec" id="n5">1re · Histoire-géographie</h2><div class="tiles"><a class="tile" href="../quiz-europe-1814-1848/"><div class="n">1re · QUIZ</div><h3>L&#x27;Europe des révolutions</h3><p>Du congrès de Vienne au printemps des peuples, 1814-1848.</p><span class="go">Jouer →</span></a><a class="tile" href="../republique-1848-1870-1re/"><div class="n">1re · PARCOURS COMPLET</div><h3>La République à l&#x27;épreuve</h3><p>1848-1870 en film, cours, vidéos, jeux et sujets de méthode.</p><span class="go">Jouer →</span></a><a class="tile" href="../escape-metropoles/"><div class="n">1re · ESCAPE GAME</div><h3>La cartographe disparue</h3><p>Un escape game de révision sur la métropolisation.</p><span class="go">Jouer →</span></a></div><h2 class="sec" id="n6">1re · Spécialité HGGSP</h2><div class="tiles"><a class="tile" href="../voyage-democratie/"><div class="n">1re · VOYAGE</div><h3>Voyage dans le temps de la démocratie</h3><p>Glaukê, la chouette d&#x27;Athéna, t&#x27;emmène d&#x27;Athènes à Madrid.</p><span class="go">Jouer →</span></a><a class="tile" href="../mission-europa-1spe/"><div class="n">1re · QUIZ</div><h3>Mission Europa</h3><p>Rallume les douze étoiles du drapeau européen en explorant l&#x27;Union européenne et la démocratie.</p><span class="go">Jouer →</span></a><a class="tile" href="../agent-m-urss-1spe/"><div class="n">1re · MISSION</div><h3>Agent M, dossier URSS</h3><p>Infiltration au cœur de la guerre froide, dossier après dossier.</p><span class="go">Jouer →</span></a><a class="tile" href="../empire-ottoman-1spe/"><div class="n">1re · PARCOURS</div><h3>Le Sultan et le Grand Vizir</h3><p>Pamuk, le chat du palais de Topkapı, te raconte l&#x27;Empire ottoman de l&#x27;essor au déclin.</p><span class="go">Jouer →</span></a><a class="tile" href="../architecte-plan-1spe/"><div class="n">1re · MÉTHODE</div><h3>L&#x27;architecte du plan</h3><p>Trois dissertations à reconstruire, brique par brique.</p><span class="go">Jouer →</span></a><a class="tile" href="../Quiz_HGGSP_CNED_Devoir6.html"><div class="n">1re · ENTRAÎNEMENT</div><h3>Quiz HGGSP, devoir n°6</h3><p>Vingt-cinq questions sur six séquences, en conditions d&#x27;examen.</p><span class="go">Jouer →</span></a></div></main>
-<footer class="foot wrap">Grégory Cron · professeur d'histoire-géographie, EMC, HGGSP et SES<br>Lycée français Victor Hugo de Sofia · auparavant Lycée Louis Pasteur de Gammarth (Tunis)</footer>
+<header class="site"><div class="wrap"><a class="me" href="../portfolio/">Grégory Cron</a><nav aria-label="Sections"><a href="../jeux/" aria-current=page>Jeux</a><a href="../portfolio/#enquetes">Enquêtes</a><a href="../portfolio/#projets">Projets</a><a href="../portfolio/#publications">Publications</a><a href="../avis/">Avis</a></nav></div></header>
+<main><section class="phero"><div class="wrap"><h1>Jeux et parcours</h1>
+<p>23 jeux pour réviser, explorer et progresser, en classe ou à la maison. Choisis ton niveau, puis ta mission.</p></div></section>
+<div class="wrap"><nav class="jump" aria-label="Niveaux"><a href="#n0">6e, Histoire</a><a href="#n1">4e, Histoire</a><a href="#n2">4e, Géographie</a><a href="#n3">3e, Histoire</a><a href="#n4">2nde, Sciences économiques et sociales</a><a href="#n5">1re, Histoire-géographie</a><a href="#n6">1re, Spécialité HGGSP</a></nav></div><section class="lvl" id="n0"><div class="wrap"><h2>6e<span>Histoire</span></h2><div class="glist"><a class="game" href="../parcours_6eme_monotheisme_juif_v2.html"><div><div class="k">Parcours</div><h3>Les Gardiens du Dialogue</h3><p>Voyage dans le temps au cœur du monothéisme juif. Cinq stations pour devenir Gardien du dialogue.</p></div><span class="play">Jouer</span></a></div></div></section><section class="lvl" id="n1"><div class="wrap"><h2>4e<span>Histoire, le XVIIIe siècle et la Révolution</span></h2><div class="glist"><a class="game" href="../quiz-pirate-guerre-sept-ans.html"><div><div class="k">Quiz aventure</div><h3>Le Grand Abordage</h3><p>Vingt escales de l&#x27;Inde au Canada pour comprendre la guerre de Sept Ans (1756-1763).</p></div><span class="play">Jouer</span></a><a class="game" href="../dossier-fleuriau-4e.html"><div><div class="k">Enquête</div><h3>Dossier Fleuriau, le musée des preuves</h3><p>Six salles, quatre sceaux et une phrase cachée. Une enquête sur la bourgeoisie marchande et la traite au XVIIIe siècle.</p></div><span class="play">Jouer</span></a><a class="game" href="../escape-revolution/"><div><div class="k">Escape game</div><h3>Les Archives brûlent à l&#x27;aube</h3><p>Sauve les archives de la Révolution française (1789-1799), avec une leçon essentielle et une leçon détaillée.</p></div><span class="play">Jouer</span></a><a class="game" href="../mission-valmy.html"><div><div class="k">Récit interactif</div><h3>Mission Valmy</h3><p>Du conscrit au général, la France révolutionnaire face aux conflits (1789-1799).</p></div><span class="play">Jouer</span></a><a class="game" href="../du-bicorne-a-la-couronne.html"><div><div class="k">Parcours</div><h3>Du bicorne à la couronne</h3><p>De Bonaparte à Napoléon Ier, comment un général installe un nouveau régime.</p></div><span class="play">Jouer</span></a></div></div></section><section class="lvl" id="n2"><div class="wrap"><h2>4e<span>Géographie, l&#x27;urbanisation du monde</span></h2><div class="glist"><a class="game" href="../chronopolis-urbanisation/"><div><div class="k">Révision gamifiée</div><h3>Chronopolis</h3><p>Un parcours de révision sur l&#x27;urbanisation du monde, avec cours, lecture facile et son.</p></div><span class="play">Jouer</span></a><a class="game" href="../D%C3%A9fi%20M%C3%A9gapoles.html"><div><div class="k">Jeu d&#x27;équipe</div><h3>Défi Mégapoles</h3><p>Shanghai et Nairobi en six manches, par équipes ou en solo. Chaque bonne réponse fait grandir ta ville.</p></div><span class="play">Jouer</span></a></div></div></section><section class="lvl" id="n3"><div class="wrap"><h2>3e<span>Histoire, EMC et brevet</span></h2><div class="glist"><a class="game" href="../Operation_LIBRESTAN.html"><div><div class="k">Mission</div><h3>Opération Librestan</h3><p>Agent secret en 1962, explore la guerre froide et la décolonisation pour rédiger ton rapport final.</p></div><span class="play">Jouer</span></a><a class="game" href="../Quiz_Decolonisation_3eme.html"><div><div class="k">Quiz</div><h3>Quiz Décolonisation</h3><p>Trente questions, six catégories, trois vies et un combo multiplicateur.</p></div><span class="play">Jouer</span></a><a class="game" href="../LaClasseDeGreg_Depute_EU_FINAL.html"><div><div class="k">Simulation</div><h3>Député européen</h3><p>Dix étapes dans la peau d&#x27;un député pour comprendre l&#x27;affirmation du projet européen.</p></div><span class="play">Jouer</span></a><a class="game" href="../dnb/"><div><div class="k">Brevet</div><h3>Réviser le DNB</h3><p>Quatre applications pour réviser l&#x27;histoire, la géographie, l&#x27;EMC et le développement construit.</p></div><span class="play">Jouer</span></a></div></div></section><section class="lvl" id="n4"><div class="wrap"><h2>2nde<span>Sciences économiques et sociales</span></h2><div class="glist"><a class="game" href="../bienvenue-chez-les-humains.html"><div><div class="k">Parcours</div><h3>Bienvenue chez les humains</h3><p>Un parcours sur la socialisation, avec cours à télécharger et carnet de bord.</p></div><span class="play">Jouer</span></a><a class="game" href="../sofia-velo.html"><div><div class="k">Enquête</div><h3>Sofia à vélo</h3><p>L&#x27;affaire des vélos fantômes, une enquête menée avec trois casquettes, économiste, sociologue et politiste.</p></div><span class="play">Jouer</span></a></div></div></section><section class="lvl" id="n5"><div class="wrap"><h2>1re<span>Histoire-géographie</span></h2><div class="glist"><a class="game" href="../quiz-europe-1814-1848/"><div><div class="k">Quiz</div><h3>L&#x27;Europe des révolutions</h3><p>Du congrès de Vienne au printemps des peuples, 1814-1848.</p></div><span class="play">Jouer</span></a><a class="game" href="../republique-1848-1870-1re/"><div><div class="k">Parcours complet</div><h3>La République à l&#x27;épreuve</h3><p>1848-1870 en film, cours, vidéos, jeux et sujets de méthode.</p></div><span class="play">Jouer</span></a><a class="game" href="../escape-metropoles/"><div><div class="k">Escape game</div><h3>La cartographe disparue</h3><p>Un escape game de révision sur la métropolisation.</p></div><span class="play">Jouer</span></a></div></div></section><section class="lvl" id="n6"><div class="wrap"><h2>1re<span>Spécialité HGGSP</span></h2><div class="glist"><a class="game" href="../voyage-democratie/"><div><div class="k">Voyage</div><h3>Voyage dans le temps de la démocratie</h3><p>Glaukê, la chouette d&#x27;Athéna, t&#x27;emmène d&#x27;Athènes à Madrid.</p></div><span class="play">Jouer</span></a><a class="game" href="../mission-europa-1spe/"><div><div class="k">Quiz</div><h3>Mission Europa</h3><p>Rallume les douze étoiles du drapeau européen en explorant l&#x27;Union européenne et la démocratie.</p></div><span class="play">Jouer</span></a><a class="game" href="../agent-m-urss-1spe/"><div><div class="k">Mission</div><h3>Agent M, dossier URSS</h3><p>Infiltration au cœur de la guerre froide, dossier après dossier.</p></div><span class="play">Jouer</span></a><a class="game" href="../empire-ottoman-1spe/"><div><div class="k">Parcours</div><h3>Le Sultan et le Grand Vizir</h3><p>Pamuk, le chat du palais de Topkapı, te raconte l&#x27;Empire ottoman de l&#x27;essor au déclin.</p></div><span class="play">Jouer</span></a><a class="game" href="../architecte-plan-1spe/"><div><div class="k">Méthode</div><h3>L&#x27;architecte du plan</h3><p>Trois dissertations à reconstruire, brique par brique.</p></div><span class="play">Jouer</span></a><a class="game" href="../Quiz_HGGSP_CNED_Devoir6.html"><div><div class="k">Entraînement</div><h3>Quiz HGGSP, devoir n°6</h3><p>Vingt-cinq questions sur six séquences, en conditions d&#x27;examen.</p></div><span class="play">Jouer</span></a></div></div></section></main>
+<footer class="foot"><div class="wrap"><span>Grégory Cron, professeur d'histoire-géographie, d'EMC, d'HGGSP et de SES</span><a href="mailto:laclassedegreg@gmail.com">laclassedegreg@gmail.com</a></div></footer>
 </body></html>
